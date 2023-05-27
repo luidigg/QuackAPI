@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\QuackAPI1.props" />
+</Project>
