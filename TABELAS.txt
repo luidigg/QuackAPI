@@ -1,0 +1,41 @@
+Nome da tabela: chaves
+ - Nome da coluna: id
+ - Nome da coluna: nome
+ - Nome da coluna: torneio_id
+
+Nome da tabela: equipes
+ - Nome da coluna: id
+ - Nome da coluna: nome
+ - Nome da coluna: chave_id
+ - Nome da coluna: pontos
+ - Nome da coluna: posicao
+
+Nome da tabela: jogos
+ - Nome da coluna: id
+ - Nome da coluna: equipe_casa_id
+ - Nome da coluna: equipe_visitante_id
+ - Nome da coluna: placar_casa
+ - Nome da coluna: placar_visitante
+ - Nome da coluna: chave_id
+
+Nome da tabela: progresso_torneio
+ - Nome da coluna: id
+ - Nome da coluna: torneio_id
+ - Nome da coluna: equipe_id
+ - Nome da coluna: fase
+ - Nome da coluna: pontos
+ - Nome da coluna: posicao
+
+Nome da tabela: torneios
+ - Nome da coluna: id
+ - Nome da coluna: nome
+ - Nome da coluna: data_inicio
+ - Nome da coluna: data_fim
+ - Nome da coluna: usuario_id
+
+Nome da tabela: usuarios
+ - Nome da coluna: id
+ - Nome da coluna: nome
+ - Nome da coluna: email
+ - Nome da coluna: senha
+ - Nome da coluna: fotoperfil
