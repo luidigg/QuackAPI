@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
 
@@ -28,6 +29,7 @@ namespace Quack.Controllers
 
         // GET api/user/{id}
         [HttpGet("{id}")]
+        [Authorize]
         public IActionResult GetUser(int id)
         {
             var user = _context.usuarios.Find(id);
@@ -38,17 +40,9 @@ namespace Quack.Controllers
             return Ok(user);
         }
 
-        // POST api/user
-        [HttpPost]
-        public IActionResult CreateUser(Usuario user)
-        {
-            _context.usuarios.Add(user);
-            _context.SaveChanges();
-            return Ok(user);
-        }
-
         // PUT api/user/{id}
         [HttpPut("{id}")]
+        [Authorize]
         public IActionResult UpdateUser(int id, Usuario updatedUser)
         {
             var user = _context.usuarios.Find(id);
@@ -69,6 +63,7 @@ namespace Quack.Controllers
 
         // DELETE api/user/{id}
         [HttpDelete("{id}")]
+        [Authorize]
         public IActionResult DeleteUser(int id)
         {
             var user = _context.usuarios.Find(id);

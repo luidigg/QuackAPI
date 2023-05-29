@@ -14,6 +14,7 @@ namespace Quack.Controllers
         public DbSet<ProgressoTorneio> progresso_torneio { get; set; }
         public DbSet<Torneio> torneios { get; set; }
         public DbSet<Usuario> usuarios { get; set; }
+        public DbSet<RegistroAtividade> registroatividade { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder DBbuilder)
         {

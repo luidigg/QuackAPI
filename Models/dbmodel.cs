@@ -62,4 +62,15 @@ namespace Quack.Models
         public byte[] FotoPerfil { get; set; }
     }
 
+    public class RegistroAtividade
+    {
+        public int Id { get; set; }
+        public DateTime DataHora { get; set; }
+        public int UsuarioId { get; set; }
+        public Usuario Usuario { get; set; }
+        public string TipoEvento { get; set; }
+        public string Descricao { get; set; }
+        public string IPCliente { get; set; }
+    }
+
 }
