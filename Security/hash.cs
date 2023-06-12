@@ -2,7 +2,7 @@ using System.Text;
 using System.Security.Cryptography;
 using Konscious.Security.Cryptography;
 
-namespace Authenticate
+namespace Quack.Authenticate
 {
     public static class HashTool
     {
@@ -17,8 +17,8 @@ namespace Authenticate
             {
                 Salt = saltBytes,
                 DegreeOfParallelism = 4, //threads do processador usados
-                Iterations = 12,
-                MemorySize = 1024 * 1024 * 512 // 512MB de memória
+                Iterations = 8,
+                MemorySize = 1024 * 512 // > VALOR ATUALIZADO
             };
 
             // Gera o hash
@@ -29,11 +29,12 @@ namespace Authenticate
 
         public static bool ValidateArgon2Hash(string senhaCrua, string senhaHash)
         {
-            // Extrai o hash gerado pelo algoritmo Argon2
-            string hash = senhaHash.Substring(0, 24); // VALORES CONSIDERANDO UM SALT DE TAMANHO FIXO = 16 BYTES
+            // Extrai o salt gerado pelo algoritmo Argon2
+            string salt = senhaHash.Substring(0, 24); // VALORES CONSIDERANDO UM SALT DE TAMANHO FIXO = 16 BYTES
+            string hash = senhaHash.Substring(24);
 
             // Gera o hash novamente usando a senha crua e o salt incluído no valor armazenado
-            string hashGerado = GenerateArgon2Hash(senhaCrua, senhaHash);
+            string hashGerado = GenerateArgon2Hash(senhaCrua, salt);
 
             // Compara os hashes gerados
             return hash.Equals(hashGerado);

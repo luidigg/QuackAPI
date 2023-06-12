@@ -1,15 +1,16 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using Authenticate;
+using Quack.Authenticate;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
+using System.Security.Claims;
 
 namespace Quack.Controllers
 {
     // Classe controladora de autenticação do usuário
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/account")]
     public class AuthenticationController : ControllerBase
     {
         private readonly DataContext _context;
@@ -20,6 +21,7 @@ namespace Quack.Controllers
         }
 
         [HttpPost("register")]
+        [Route("auth/register")]
         public IActionResult Register(Usuario user)
         {
             // Verifique se o e-mail já está registrado
@@ -47,10 +49,15 @@ namespace Quack.Controllers
         }
 
         [HttpPost("login")]
-        public IActionResult Login(string email, string senha)
+        [Route("auth/login")]
+        public IActionResult Login([FromBody] LoginRequest request)
         {
+            string email = request.email;
+            string senha = request.senha;
+
             // Verifique se o email é válido
             var user = _context.usuarios.FirstOrDefault(u => u.Email == email);
+
             if (user == null)
             {
                 return NotFound("Usuário não encontrado...");
@@ -64,11 +71,26 @@ namespace Quack.Controllers
                 return Unauthorized("Credenciais inválidas.");
             }
 
+            // Se tudo estiver correto, gera o token e faz login
+            var token = TokenService.GerarToken(user);
+            user.Senha = "";
+
             RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso");
-            return Ok("Login efetuado com sucesso.");
+
+            return Ok(new
+            {
+                user.Nome,
+                user.Email,
+                user.FotoPerfil,
+                user.Torneios,
+                
+                token = token,
+            });
+
         }
 
         [HttpPost("logout")]
+        [Route("auth/logout")]
         public IActionResult Logout()
         {
             // Realize a lógica de logout, como invalidar o token de acesso ou encerrar a sessão
@@ -76,13 +98,12 @@ namespace Quack.Controllers
             // Obtenha o ID do usuário atualmente logado
             int userId = ObterIdUsuarioAtual();
             RegistarAtividade(userId, "Logout", "Logout realizado");
-            
+
             return Ok("Logout bem-sucedido.");
         }
 
 
         // Método para o registro de logs
-        // Método para registrar atividades no log
         private void RegistarAtividade(int usuarioId, string tipoEvento, string descricao)
         {
             RegistroAtividade log = new RegistroAtividade
@@ -111,16 +132,22 @@ namespace Quack.Controllers
             // Verifique se o usuário está autenticado
             if (User.Identity.IsAuthenticated)
             {
-                /* Obtenha o ID do usuário a partir das informações do token de autenticação
+                //Obtenha o ID do usuário a partir das informações do token de autenticação
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
                 if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int userId))
                 {
                     return userId;
-                }*/
+                }
             }
-
-            // Caso não seja possível obter o ID do usuário atualmente logado, retorne um valor padrão
+            // Caso não seja possível obter o ID do usuário atualmente logado, retorna um valor padrão
             return 0;
         }
+    }
+
+    // Classe que recebe os parâmetros para o método de login
+    public class LoginRequest
+    {
+        public string email { get; set; }
+        public string senha { get; set; }
     }
 }

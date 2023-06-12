@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.css",
+      "PackagePath": "staticwebassets\\login.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.html",
+      "PackagePath": "staticwebassets\\login.html"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.QuackAPI1.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.build.QuackAPI1.props",
+      "PackagePath": "build\\QuackAPI1.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildMultiTargeting.QuackAPI1.props",
+      "PackagePath": "buildMultiTargeting\\QuackAPI1.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildTransitive.QuackAPI1.props",
+      "PackagePath": "buildTransitive\\QuackAPI1.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

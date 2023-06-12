@@ -19,8 +19,9 @@ namespace Quack.Controllers
             _context = context;
         }
 
-        // GET api/user
-        [HttpGet]
+        // GET api/user/list
+        [HttpGet("list")]
+        [Authorize]
         public IActionResult GetUsers()
         {
             var users = _context.usuarios.ToList();
@@ -29,7 +30,6 @@ namespace Quack.Controllers
 
         // GET api/user/{id}
         [HttpGet("{id}")]
-        [Authorize]
         public IActionResult GetUser(int id)
         {
             var user = _context.usuarios.Find(id);
@@ -40,9 +40,17 @@ namespace Quack.Controllers
             return Ok(user);
         }
 
+        // POST api/user/novousuario
+        [HttpPost("newUser")]
+        public IActionResult CreateUser(Usuario newUser)
+        {
+            _context.usuarios.Add(newUser);
+            _context.SaveChanges();
+            return Ok(newUser);
+        }
+
         // PUT api/user/{id}
         [HttpPut("{id}")]
-        [Authorize]
         public IActionResult UpdateUser(int id, Usuario updatedUser)
         {
             var user = _context.usuarios.Find(id);

@@ -2,36 +2,53 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Quack.Models;
 
-namespace Authenticate
+namespace Quack.Authenticate
 {
-    public class TokenService
+    public static class TokenService
     {
-        private readonly string chaveSecreta = "QuackerPasser7903"; // Coloque a sua chave secreta aqui
-
-        public TokenService(string chaveSecreta)
+        public static string GerarToken(Usuario usuario)
         {
-            this.chaveSecreta = chaveSecreta;
-        }
-
-        public string GerarToken(int idUsuario)
-        {
-            var chaveSimetrica = new SymmetricSecurityKey(Encoding.ASCII.GetBytes(chaveSecreta));
+            var key = Encoding.ASCII.GetBytes(Settings.password);
 
             var tokenHandler = new JwtSecurityTokenHandler();
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(new[]
+                Subject = new ClaimsIdentity(new Claim[]
                 {
-                    new Claim(ClaimTypes.NameIdentifier, idUsuario.ToString())
+                    new Claim(ClaimTypes.Name, usuario.Nome.ToString()),
+                    new Claim(ClaimTypes.Email, usuario.Email.ToString())
                 }),
-                Expires = DateTime.UtcNow.AddDays(7), // Defina a expiração do token, se desejar
-                SigningCredentials = new SigningCredentials(chaveSimetrica, SecurityAlgorithms.HmacSha256Signature)
+                Expires = DateTime.UtcNow.AddDays(3), // Expiração do token
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
             };
 
             var token = tokenHandler.CreateToken(tokenDescriptor);
             return tokenHandler.WriteToken(token);
         }
 
+        public static bool ValidateToken(string token)
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var key = Encoding.ASCII.GetBytes(Settings.password);
+
+            try
+            {
+                tokenHandler.ValidateToken(token, new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateIssuer = false,
+                    ValidateAudience = false
+                }, out var validatedToken);
+
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
     }
 }

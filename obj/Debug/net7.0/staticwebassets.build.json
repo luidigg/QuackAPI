@@ -1,11 +1,54 @@
 {
   "Version": 1,
-  "Hash": "xYlhRN/Mg1cpi8/S8n/QvAm1kHt6uRm6tzqJ4rV7MjE=",
+  "Hash": "Rh+RIsGASuoRWpyf7vCXni4p5TrVaHUBmyhFNYSTygU=",
   "Source": "QuackAPI1",
   "BasePath": "_content/QuackAPI1",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
+  "DiscoveryPatterns": [
+    {
+      "Name": "QuackAPI1\\wwwroot",
+      "Source": "QuackAPI1",
+      "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
+      "BasePath": "_content/QuackAPI1",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.css",
+      "SourceId": "QuackAPI1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
+      "BasePath": "_content/QuackAPI1",
+      "RelativePath": "login.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\login.css"
+    },
+    {
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.html",
+      "SourceId": "QuackAPI1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
+      "BasePath": "_content/QuackAPI1",
+      "RelativePath": "login.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\login.html"
+    }
+  ]
 }
