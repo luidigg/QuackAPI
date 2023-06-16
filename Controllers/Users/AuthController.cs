@@ -73,7 +73,6 @@ namespace Quack.Controllers
 
             // Se tudo estiver correto, gera o token e faz login
             var token = TokenService.GerarToken(user);
-            user.Senha = "";
 
             RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso");
 

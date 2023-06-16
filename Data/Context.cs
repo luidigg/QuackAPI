@@ -20,7 +20,7 @@ namespace Quack.Controllers
         {
             if (!DBbuilder.IsConfigured)
             {
-                DBbuilder.UseMySQL("server=192.168.0.194;user=janela88;password=teste;database=quackdb;");
+                DBbuilder.UseMySQL("server=192.168.0.195;user=janela88;password=teste;database=quackdb;");
             }
         }
 
@@ -32,6 +32,25 @@ namespace Quack.Controllers
                 .WithOne(j => j.EquipeCasa)
                 .HasForeignKey(j => j.EquipeCasaId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+                
+                //ADICIONADO 16.06////
+
+            // Configuração do relacionamento entre Usuario e Torneio
+            modelBuilder.Entity<Usuario>()
+                .HasMany(u => u.Torneios)
+                .WithOne(t => t.Usuario)
+                .HasForeignKey(t => t.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Configuração do relacionamento entre Usuario e RegistroAtividade
+            modelBuilder.Entity<Usuario>()
+                .HasMany(u => u.RegistroAtividades)
+                .WithOne(r => r.Usuario)
+                .HasForeignKey(r => r.UsuarioId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+                //ADICIONADO 16.06 - rever////
 
             base.OnModelCreating(modelBuilder);
         }
