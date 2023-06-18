@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Authorization;
+using System.Drawing;
+using System.Drawing.Imaging;
 using Quack.Authenticate;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
@@ -20,8 +23,7 @@ namespace Quack.Controllers
             _context = context;
         }
 
-        [HttpPost("register")]
-        [Route("auth/register")]
+        [HttpPost("auth/register")]
         public IActionResult Register(Usuario user)
         {
             // Verifique se o e-mail já está registrado
@@ -40,16 +42,37 @@ namespace Quack.Controllers
             // Concatena o hash com o salt > formato = [SALT_HASH]
             user.Senha = salt + hash;
 
+            // Gera o token do usuário
+            var token = TokenService.GerarToken(user);
+
             // Salve o novo usuário no banco de dados
             _context.usuarios.Add(user);
             _context.SaveChanges();
-
             RegistarAtividade(user.Id, "Novo usuário", "Um novo usuário da plataforma foi registrado");
-            return Ok("Registro concluído com sucesso.");
+
+            // Adicione o token como um cookie na resposta
+            var cookieOptions = new CookieOptions
+            {
+                // é interessante que a data de expiração do cookie seja inferior à do token
+                Expires = DateTime.UtcNow.AddDays(3),
+                HttpOnly = true,
+                Secure = true
+            };
+
+            Response.Cookies.Append("authToken", token, cookieOptions);
+
+            var response = new
+            {
+                Message = "Registro concluído com sucesso.",
+                user.Nome,
+                user.Email,
+                user.FotoPerfil
+            };
+
+            return Ok(response);
         }
 
-        [HttpPost("login")]
-        [Route("auth/login")]
+        [HttpPost("auth/login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
             string email = request.email;
@@ -71,8 +94,21 @@ namespace Quack.Controllers
                 return Unauthorized("Credenciais inválidas.");
             }
 
-            // Se tudo estiver correto, gera o token e faz login
+            // Se tudo estiver correto, gera o token, carrega a imagem e faz login
             var token = TokenService.GerarToken(user);
+            var profilePic = GetProfileImage(user.Id);
+
+            // Adicione o token como um cookie na resposta
+            var cookieOptions = new CookieOptions
+            {
+                // é interessante que a data de expiração do cookie seja inferior à do token
+                Expires = DateTime.UtcNow.AddDays(3),
+                HttpOnly = true,
+                Secure = true
+            };
+
+            Response.Cookies.Append(CookieTokenName.title, token, cookieOptions);
+
 
             RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso");
 
@@ -80,27 +116,123 @@ namespace Quack.Controllers
             {
                 user.Nome,
                 user.Email,
-                user.FotoPerfil,
+                FotoPerfil = profilePic,
                 user.Torneios,
-                
-                token = token,
             });
 
         }
 
-        [HttpPost("logout")]
-        [Route("auth/logout")]
+        [HttpPost("auth/logout")]
+        [Authorize]
         public IActionResult Logout()
         {
-            // Realize a lógica de logout, como invalidar o token de acesso ou encerrar a sessão
+            // Remove o cookie com o token no lado do cliente
+            Response.Cookies.Delete(CookieTokenName.title);
 
-            // Obtenha o ID do usuário atualmente logado
+            // Obtem o ID do usuário atualmente logado
             int userId = ObterIdUsuarioAtual();
-            RegistarAtividade(userId, "Logout", "Logout realizado");
+            RegistarAtividade(userId, "Logout", "Logout realizado pelo usuário");
 
             return Ok("Logout bem-sucedido.");
         }
 
+        [HttpPut("users/profile-pic")]
+        public IActionResult NewProfileImage([FromBody] byte[] fotoPerfil)
+        {
+            var userId = ObterIdUsuarioAtual();
+
+            // Verifica se o usuário existe
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                return NotFound("Usuário não encontrado.");
+            }
+
+            // Compacta a imagem recebida antes de salvá-la no banco de dados
+            byte[] compressedImage = CompressImage(fotoPerfil);
+
+            // Atualiza a imagem de perfil do usuário
+            user.FotoPerfil = compressedImage;
+            _context.SaveChanges();
+
+            return Ok("Imagem de perfil atualizada com sucesso.");
+        }
+
+        // Método para compactar uma imagem
+        private byte[] CompressImage(byte[] imageData)
+        {
+            using (var imageStream = new MemoryStream(imageData))
+            {
+                // Carrega a imagem original em um objeto Image
+                var originalImage = Image.FromStream(imageStream);
+
+                // Cria um objeto EncoderParameters para definir a qualidade de compactação
+                var encoderParams = new EncoderParameters(1);
+                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 80L); // Defina a qualidade desejada (0-100)
+
+                // Obtem o codec JPEG
+                var jpegCodec = GetEncoderInfo(ImageFormat.Jpeg);
+
+                // Cria um novo MemoryStream para salvar a imagem compactada
+                using (var compressedStream = new MemoryStream())
+                {
+                    // Salva a imagem compactada no MemoryStream usando o codec JPEG e as configurações definidas
+                    originalImage.Save(compressedStream, jpegCodec, encoderParams);
+
+                    // Retorna o array de bytes da imagem compactada
+                    return compressedStream.ToArray();
+                }
+            }
+        }
+
+        // Método auxiliar para obter informações do codec de um formato de imagem específico
+        private ImageCodecInfo GetEncoderInfo(ImageFormat format)
+        {
+            var codecs = ImageCodecInfo.GetImageEncoders();
+            foreach (var codec in codecs)
+            {
+                if (codec.FormatID == format.Guid)
+                {
+                    return codec;
+                }
+            }
+            return null;
+        }
+
+
+        // Método para obter a imagem de perfil do usuário
+        private byte[]? GetProfileImage(int userId)
+        {
+            // Lógica para recuperar a imagem de perfil do usuário do banco de dados
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            using (var imageStream = new MemoryStream(user.FotoPerfil))
+            {
+                if (imageStream.Length == 0)
+                {
+                    return null;
+                }
+
+                try
+                {
+                    var image = Image.FromStream(imageStream);
+                    using (var outputStream = new MemoryStream())
+                    {
+                        image.Save(outputStream, ImageFormat.Jpeg);
+                        return outputStream.ToArray();
+                    }
+                }
+                catch (ArgumentException)
+                {
+                    return null; // A imagem não pôde ser criada a partir do fluxo de memória
+                }
+            }
+        }
 
         // Método para o registro de logs
         private void RegistarAtividade(int usuarioId, string tipoEvento, string descricao)
@@ -149,4 +281,10 @@ namespace Quack.Controllers
         public string email { get; set; }
         public string senha { get; set; }
     }
+
+    public class CookieTokenName
+    {
+        public static string title = "authToken";
+    }
+
 }

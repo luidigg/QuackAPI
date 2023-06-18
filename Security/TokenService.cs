@@ -20,7 +20,7 @@ namespace Quack.Authenticate
                     new Claim(ClaimTypes.Name, usuario.Nome.ToString()),
                     new Claim(ClaimTypes.Email, usuario.Email.ToString())
                 }),
-                Expires = DateTime.UtcNow.AddDays(3), // Expiração do token
+                Expires = DateTime.UtcNow.AddDays(3.5), // Expiração do token
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
             };
 

@@ -14,7 +14,7 @@
   <h2>TheQuackSquad</h2>
   <div class="container" id="container">
     <div class="form-container sign-up-container">
-      <form action="#">
+      <form action="auth/register" method="POST">
         <h1>Criar conta</h1>
 
         <br>
@@ -24,20 +24,19 @@
         <input type="password" placeholder="Senha" />
 
         <input type="file" id="profile-pic" accept="image/*" class="upload-image" />
-        
 
-        <button>Criar conta</button>
+        <button type="submit">Criar conta</button>
       </form>
     </div>
     <div class="form-container sign-in-container">
-      <form action="#">
+      <form action="auth/login" method="POST">
         <h1>Entrar</h1>
         <br>
         <input type="email" placeholder="Email" />
         <input type="password" placeholder="Senha" />
         <a href="#">Esqueceu sua senha?</a>
 
-        <button>Login</button>
+        <button type="submit">Login</button>
 
       </form>
     </div>
@@ -57,28 +56,8 @@
     </div>
   </div>
 
-  <!-- Script da animação de deslizar entre as pages-->
-  <script>
 
-    const signUpButton = document.getElementById('signUp');
-    const signInButton = document.getElementById('signIn');
-    const container = document.getElementById('container');
-
-    signUpButton.addEventListener('click', () => {
-      container.classList.add("right-panel-active");
-    });
-
-    signInButton.addEventListener('click', () => {
-      container.classList.remove("right-panel-active");
-    });
-
-  </script>
-
-  <!-- Script de recorte de foto de perfil-->
-  <script>
-  </script>
-
-
+  <script src="login.js"></script>
 </body>
 
 </html>

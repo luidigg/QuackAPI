@@ -1,5 +1,4 @@
 using Quack.Controllers;
-
 using Quack;
 
 using Microsoft.IdentityModel.Tokens;

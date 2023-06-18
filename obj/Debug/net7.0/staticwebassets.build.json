@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Rh+RIsGASuoRWpyf7vCXni4p5TrVaHUBmyhFNYSTygU=",
+  "Hash": "vy1mak6AoxBhAofvi17NjnWNgJERX1iZoxoCCwWR824=",
   "Source": "QuackAPI1",
   "BasePath": "_content/QuackAPI1",
   "Mode": "Default",
@@ -49,6 +49,23 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\login.html"
+    },
+    {
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.js",
+      "SourceId": "QuackAPI1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
+      "BasePath": "_content/QuackAPI1",
+      "RelativePath": "login.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\login.js"
     }
   ]
 }
