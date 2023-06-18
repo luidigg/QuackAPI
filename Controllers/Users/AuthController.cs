@@ -136,13 +136,11 @@ namespace Quack.Controllers
             return Ok("Logout bem-sucedido.");
         }
 
-        [HttpPut("users/profile-pic")]
-        public IActionResult NewProfileImage([FromBody] byte[] fotoPerfil)
+        [HttpPut("users/profile-pic/{id}")]
+        public IActionResult NewProfileImage(int id, [FromBody] byte[] fotoPerfil)
         {
-            var userId = ObterIdUsuarioAtual();
-
             // Verifica se o usuário existe
-            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == id);
             if (user == null)
             {
                 return NotFound("Usuário não encontrado.");
