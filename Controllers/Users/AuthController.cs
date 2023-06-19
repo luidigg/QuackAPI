@@ -23,6 +23,7 @@ namespace Quack.Controllers
             _context = context;
         }
 
+
         [HttpPost("auth/register")]
         public IActionResult Register(Usuario user)
         {
@@ -72,6 +73,10 @@ namespace Quack.Controllers
             return Ok(response);
         }
 
+
+
+
+
         [HttpPost("auth/login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
@@ -104,11 +109,10 @@ namespace Quack.Controllers
                 // é interessante que a data de expiração do cookie seja inferior à do token
                 Expires = DateTime.UtcNow.AddDays(3),
                 HttpOnly = true,
-                Secure = true
+                Secure = false //usar true só se tiver HTTPS
             };
 
             Response.Cookies.Append(CookieTokenName.title, token, cookieOptions);
-
 
             RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso");
 
@@ -121,6 +125,10 @@ namespace Quack.Controllers
             });
 
         }
+
+
+
+
 
         [HttpPost("auth/logout")]
         [Authorize]
@@ -136,11 +144,86 @@ namespace Quack.Controllers
             return Ok("Logout bem-sucedido.");
         }
 
-        [HttpPut("users/profile-pic/{id}")]
-        public IActionResult NewProfileImage(int id, [FromBody] byte[] fotoPerfil)
+
+
+
+
+        [HttpPut("users/change-password")]
+        [Authorize]
+        public IActionResult ChangePassword([FromBody] ChangePasswordRequest request)
         {
+            // Obtém o ID do usuário atualmente autenticado
+            int userId = ObterIdUsuarioAtual();
+
             // Verifica se o usuário existe
-            var user = _context.usuarios.FirstOrDefault(u => u.Id == id);
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                return NotFound("Usuário não encontrado.");
+            }
+
+            // Verifica se a senha atual fornecida é válida
+            bool validPass = HashTool.ValidateArgon2Hash(request.senhaAtual, user.Senha);
+            if (!validPass)
+            {
+                RegistarAtividade(user.Id, "Falha na atualização de senha", "Tentativa de atualização de senha com senha atual inválida");
+                return Unauthorized("Senha atual inválida.");
+            }
+
+            // Gera um novo hash de senha para a nova senha fornecida
+            string newSalt = HashTool.GerarSalt();
+            string novoHashSenha = HashTool.GenerateArgon2Hash(request.novaSenha, newSalt);
+
+            // Atualiza a senha do usuário
+            user.Senha = novoHashSenha;
+            _context.SaveChanges();
+
+            RegistarAtividade(user.Id, "Atualização de Senha", "Senha atualizada com sucesso");
+
+            return Ok("Senha atualizada com sucesso.");
+        }
+
+
+
+
+
+        [HttpPatch("users/profile-update")]
+        [Authorize]
+        public IActionResult UpdateProfile(Usuario userData)
+        {
+            // Busca o Id do usuário autenticado
+            int userId = ObterIdUsuarioAtual();
+
+            // Verifica se o usuário existe no banco de dados
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+            if (user == null)
+            {
+                return NotFound("Usuário não encontrado.");
+            }
+
+            // Atualiza os dados do perfil do usuário
+            user.Nome = userData.Nome;
+            user.Email = userData.Email;
+            _context.SaveChanges();
+
+            RegistarAtividade(userId, "Atualização de perfil", "O usuário atualizou o registro de suas informações pessoais na plataforma");
+
+            return Ok("Perfil atualizado com sucesso.");
+        }
+
+
+
+
+
+
+        [HttpPut("users/profile-pic")]
+        [Authorize]
+        public IActionResult NewProfileImage([FromBody] byte[] fotoPerfil)
+        {
+            int userId = ObterIdUsuarioAtual();
+
+            // Verifica se o usuário existe
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
                 return NotFound("Usuário não encontrado.");
@@ -153,8 +236,13 @@ namespace Quack.Controllers
             user.FotoPerfil = compressedImage;
             _context.SaveChanges();
 
+            RegistarAtividade(userId, "Atualização de foto de perfil", "O usuário alterou sua foto de perfil");
+
             return Ok("Imagem de perfil atualizada com sucesso.");
         }
+
+
+
 
         // Método para compactar uma imagem
         private byte[] CompressImage(byte[] imageData)
@@ -166,7 +254,7 @@ namespace Quack.Controllers
 
                 // Cria um objeto EncoderParameters para definir a qualidade de compactação
                 var encoderParams = new EncoderParameters(1);
-                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 80L); // Defina a qualidade desejada (0-100)
+                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 85L); // Defina a qualidade desejada (0-100)
 
                 // Obtem o codec JPEG
                 var jpegCodec = GetEncoderInfo(ImageFormat.Jpeg);
@@ -251,7 +339,13 @@ namespace Quack.Controllers
         // Método para obter o IP do cliente
         private string ObterIpCliente()
         {
-            var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+            string? ip = HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+
+            if (string.IsNullOrEmpty(ip))
+            {
+                ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+            }
+
             return ip ?? "Endereço IP desconhecido";
         }
 
@@ -280,9 +374,17 @@ namespace Quack.Controllers
         public string senha { get; set; }
     }
 
+    // Classe que recebe os parâmetros para o método de troca de senha
+    public class ChangePasswordRequest
+    {
+        public string senhaAtual { get; set; }
+        public string novaSenha { get; set; }
+    }
+
+    // Classe exclusiva para o armazenamento do nome do cookie de token
     public class CookieTokenName
     {
-        public static string title = "authToken";
+        public const string title = "authToken";
     }
 
 }

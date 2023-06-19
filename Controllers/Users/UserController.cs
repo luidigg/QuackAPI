@@ -82,7 +82,7 @@ namespace Quack.Controllers
 
             _context.usuarios.Remove(user);
             _context.SaveChanges();
-            return Ok();
+            return Ok("Usuário deletado com sucesso");
         }
     }
 }
