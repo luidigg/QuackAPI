@@ -51,6 +51,7 @@ namespace Quack.Controllers
 
         // PUT api/user/{id}
         [HttpPut("{id}")]
+        [Authorize]
         public IActionResult UpdateUser(int id, Usuario updatedUser)
         {
             var user = _context.usuarios.Find(id);
@@ -84,5 +85,6 @@ namespace Quack.Controllers
             _context.SaveChanges();
             return Ok("Usuário deletado com sucesso");
         }
+
     }
 }

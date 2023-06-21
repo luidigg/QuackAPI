@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
 using System.Security.Claims;
 
+
 namespace Quack.Controllers
 {
     // Classe controladora de autenticação do usuário
