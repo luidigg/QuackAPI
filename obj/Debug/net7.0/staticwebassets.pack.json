@@ -1,16 +1,36 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.css",
-      "PackagePath": "staticwebassets\\login.css"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\errorPages\\404.css",
+      "PackagePath": "staticwebassets\\errorPages\\404.css"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.html",
-      "PackagePath": "staticwebassets\\login.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\errorPages\\Error404.html",
+      "PackagePath": "staticwebassets\\errorPages\\Error404.html"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login.js",
-      "PackagePath": "staticwebassets\\login.js"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\background-gradient-lights2.jpg",
+      "PackagePath": "staticwebassets\\imgs\\background-gradient-lights2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\confused-duck-404.jpg",
+      "PackagePath": "staticwebassets\\imgs\\confused-duck-404.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\confused-duck-cut-404.jpg",
+      "PackagePath": "staticwebassets\\imgs\\confused-duck-cut-404.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.css",
+      "PackagePath": "staticwebassets\\login\\login.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.html",
+      "PackagePath": "staticwebassets\\login\\login.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.js",
+      "PackagePath": "staticwebassets\\login\\login.js"
     },
     {
       "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\testToken.html",

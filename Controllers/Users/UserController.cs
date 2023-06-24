@@ -28,6 +28,17 @@ namespace Quack.Controllers
             return Ok(users);
         }
 
+        // GET api/user/list
+        [HttpGet("logs")]
+
+        public IActionResult GetLogs()
+        {
+            var activity = _context.registroatividade.ToList();
+            return Ok(activity);
+        }
+
+
+
         // GET api/user/{id}
         [HttpGet("{id}")]
         public IActionResult GetUser(int id)

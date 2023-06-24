@@ -5,13 +5,13 @@
 }
 
 body {
-    background-image: url(../IMAGENS/background-gradient-lights2.jpg);
+    background-image: url(../imgs/background-gradient-lights2.jpg);
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     font-family: 'Montserrat', sans-serif;
-    height: 100vh;
+    height: 96vh;
     margin: -20px 0 50px;
 }
 
@@ -131,37 +131,6 @@ input {
     animation: show 0.6s;
 }
 
-/********INIT UPLOAD PROFILE PIC****************/
-
-.upload-image {
-    display: none;
-    /* Esconde o botão de upload original */
-}
-
-.upload-image-label {
-    border-radius: 1px;
-    border: 2px solid #d7d7d7;
-    color: #2b2b2b;
-    font-size: 10px;
-    padding: 12px 15px;
-    margin: 8px 0;
-    margin-bottom: 17px;
-    width: 100%;
-    text-transform: uppercase;
-    transition: transform 80ms ease-in;
-  }
-  
-  .upload-image-label:hover {
-    background-color: #c2c2c2;
-  }
-  
-  .upload-image-label:active {
-    background-color: #c2c2c2;
-  }
-  
-
-/********END UPLOAD PROFILE PIC****************/
-
 
 @keyframes show {
 
@@ -244,3 +213,80 @@ input {
 .container.right-panel-active .overlay-right {
     transform: translateX(20%);
 }
+
+
+
+/*////////////LOADING ICON ///////////*/
+.loading-icon {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #8b2a8d;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.5s linear infinite;
+    margin-top: 10px;
+    display: none;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+button.loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+button.loading .loading-icon {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/*///////////LOADING ICON//////////*/
+
+/*///////////OVERLAY DE CARREGAMENTO//////////*/
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent; /* cor de fundo com transparência */
+    z-index: 9999; /* para garantir que fique acima de outros elementos */
+    display: none; /* inicialmente oculto */
+  }
+  
+  .loading-overlay.show {
+    display: block; /* exibir o overlay durante o carregamento */
+  }  
+  
+/*///////OVERLAY DE CARREGAMENTO//////*/
+
+/*////// SERVER RESPONSE TEXT /////*/
+.response-create,
+.response-login {
+  margin-top: 4px;
+  padding: 5px;
+  border-radius: 3px;
+  color: #d63838;
+  display: none;
+  font-size: small;
+  font-weight:bolder;
+  width: 70%;
+}
+
+
+
+@media only screen and (max-width: 600px) {
+    .container {
+        border-radius: 0;
+    }
+
+} 

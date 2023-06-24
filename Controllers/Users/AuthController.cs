@@ -89,7 +89,7 @@ namespace Quack.Controllers
 
             if (user == null)
             {
-                return NotFound("Usuário não encontrado...");
+                return BadRequest("Usuário não encontrado.");
             }
 
             // Verifica se a senha é válida
@@ -97,7 +97,7 @@ namespace Quack.Controllers
             if (validPass == false)
             {
                 RegistarAtividade(user.Id, "Falha de Login", "Tentativa de login com credenciais inválidas");
-                return Unauthorized("Credenciais inválidas.");
+                return Unauthorized("Senha inválida.");
             }
 
             // Se tudo estiver correto, gera o token, carrega a imagem e faz login
@@ -160,7 +160,7 @@ namespace Quack.Controllers
             var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return NotFound("Usuário não encontrado.");
+                return BadRequest("Usuário não encontrado.");
             }
 
             // Verifica se a senha atual fornecida é válida
@@ -199,7 +199,7 @@ namespace Quack.Controllers
             var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return NotFound("Usuário não encontrado.");
+                return BadRequest("Usuário não encontrado.");
             }
 
             // Atualiza os dados do perfil do usuário

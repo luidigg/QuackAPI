@@ -4,12 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>0000</title>
+  <title>Login - TheQuackSquad</title>
   <link rel="stylesheet" href="login.css">
 
 </head>
 
 <body>
+
+  <!--tag do overlay de carregamento-->
+  <div class="loading-overlay"></div>
 
   <h2>TheQuackSquad</h2>
   <div class="container" id="container">
@@ -23,18 +26,24 @@
         <input type="email" name="Email" placeholder="Email" />
         <input type="password" name="Senha" placeholder="Senha" />
 
-        <button type="submit">Criar conta</button>
+        <button id="btnCreate" type="submit">Criar conta</button>
+
+        <div id="loadCreate" class="loading-icon"></div>
+        <div id="responseCreate" class="response-create"></div>
       </form>
     </div>
     <div class="form-container sign-in-container">
-      <form id="signInForm" action="api/account/auth/login" method="POST">
+      <form id="signInForm" action="http://localhost:5185/api/account/auth/login" method="POST">
         <h1>Entrar</h1>
         <br>
         <input type="email" name="Email" placeholder="Email" />
         <input type="password" name="Senha" placeholder="Senha" />
         <a href="#">Esqueceu sua senha?</a>
 
-        <button type="submit">Login</button>
+        <button id="btnLogin" type="submit">Login</button>
+
+        <div id="loadLogin" class="loading-icon"></div>
+        <div id="responseLogin" class="response-login"></div>
 
       </form>
     </div>
@@ -53,7 +62,6 @@
       </div>
     </div>
   </div>
-
 
   <script src="login.js"></script>
 </body>
