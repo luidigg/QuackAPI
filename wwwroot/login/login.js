@@ -4,6 +4,7 @@ const overlay = document.getElementById('overlay');
 const signUpForm = document.getElementById('signUpForm');
 const signInForm = document.getElementById('signInForm');
 
+
 // Script da animação de deslizar entre as pages
 signUpButton.addEventListener('click', () => {
   container.classList.add("right-panel-active");
@@ -12,6 +13,33 @@ signUpButton.addEventListener('click', () => {
 signInButton.addEventListener('click', () => {
   container.classList.remove("right-panel-active");
 });
+
+
+/////// Verificação de dispositivo do usuário ////////////////
+
+// Verificar se é um dispositivo móvel
+function isMobileDevice() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+}
+
+// Verificar o tamanho da tela
+function checkScreenSize() {
+  var screenWidth = window.innerWidth;
+
+  if (isMobileDevice() || screenWidth <= 550) {
+    // Dispositivo móvel com tela menor que 550 pixels
+    window.location.href = "login-smartphone/login-small.html";
+  }
+}
+
+// Executar a verificação quando a página carregar ou redimensionar a tela
+window.addEventListener('load', checkScreenSize);
+window.addEventListener('resize', checkScreenSize);
+
+
+////////////////////////////////////////////////////////
+
+
 
 // LOADING SIMBOL
 function showLoadingIcon(buttonId, loadingIconId) {

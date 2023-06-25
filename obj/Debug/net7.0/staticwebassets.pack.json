@@ -21,6 +21,18 @@
       "PackagePath": "staticwebassets\\imgs\\confused-duck-cut-404.jpg"
     },
     {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.css",
+      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.html",
+      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.js",
+      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.js"
+    },
+    {
       "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.css",
       "PackagePath": "staticwebassets\\login\\login.css"
     },
@@ -31,6 +43,18 @@
     {
       "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.js",
       "PackagePath": "staticwebassets\\login\\login.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.css",
+      "PackagePath": "staticwebassets\\profile-page\\profile.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.html",
+      "PackagePath": "staticwebassets\\profile-page\\profile.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.js",
+      "PackagePath": "staticwebassets\\profile-page\\profile.js"
     },
     {
       "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\testToken.html",
