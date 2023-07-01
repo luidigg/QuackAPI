@@ -17,6 +17,7 @@ namespace Quack.Authenticate
             {
                 Subject = new ClaimsIdentity(new Claim[]
                 {
+                    new Claim("id", usuario.Id.ToString()),
                     new Claim(ClaimTypes.Name, usuario.Nome.ToString()),
                     new Claim(ClaimTypes.Email, usuario.Email.ToString())
                 }),

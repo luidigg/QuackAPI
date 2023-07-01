@@ -92,6 +92,15 @@ namespace Quack.Controllers
                 return NotFound();
             }
 
+            // Excluir os registros de atividade do usuário
+            var registrosAtividade = _context.registroatividade.Where(r => r.UsuarioId == id).ToList();
+            if (registrosAtividade.Count > 0)
+            {
+                _context.registroatividade.RemoveRange(registrosAtividade);
+                _context.SaveChanges();
+            }
+
+
             _context.usuarios.Remove(user);
             _context.SaveChanges();
             return Ok("Usuário deletado com sucesso");

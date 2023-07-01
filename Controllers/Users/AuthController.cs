@@ -44,13 +44,16 @@ namespace Quack.Controllers
             // Concatena o hash com o salt > formato = [SALT_HASH]
             user.Senha = salt + hash;
 
-            // Gera o token do usuário
-            var token = TokenService.GerarToken(user);
-
             // Salve o novo usuário no banco de dados
             _context.usuarios.Add(user);
             _context.SaveChanges();
             RegistarAtividade(user.Id, "Novo usuário", "Um novo usuário da plataforma foi registrado");
+
+            // Recupera o usuário recém salvo
+            var userA = _context.usuarios.FirstOrDefault(u => u.Email == user.Email);
+
+            // Gera o token do usuário
+            var token = TokenService.GerarToken(userA);
 
             // Adicione o token como um cookie na resposta
             var cookieOptions = new CookieOptions
@@ -58,7 +61,7 @@ namespace Quack.Controllers
                 // é interessante que a data de expiração do cookie seja inferior à do token
                 Expires = DateTime.UtcNow.AddDays(3),
                 HttpOnly = true,
-                Secure = true
+                Secure = false
             };
 
             Response.Cookies.Append("authToken", token, cookieOptions);
@@ -135,12 +138,15 @@ namespace Quack.Controllers
         [Authorize]
         public IActionResult Logout()
         {
-            // Remove o cookie com o token no lado do cliente
-            Response.Cookies.Delete(CookieTokenName.title);
-
             // Obtem o ID do usuário atualmente logado
             int userId = ObterIdUsuarioAtual();
-            RegistarAtividade(userId, "Logout", "Logout realizado pelo usuário");
+            if (userId != 0)
+                RegistarAtividade(userId, "Logout", "Logout realizado pelo usuário");
+            else
+                RegistarAtividade(14, "Logout-Error", "Erro ao identificar o id do usuário que fez logout");
+
+            // Remove o cookie com o token no lado do cliente
+            Response.Cookies.Delete(CookieTokenName.title);
 
             return Ok("Logout bem-sucedido.");
         }
@@ -357,7 +363,7 @@ namespace Quack.Controllers
             if (User.Identity.IsAuthenticated)
             {
                 //Obtenha o ID do usuário a partir das informações do token de autenticação
-                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+                var userIdClaim = User.FindFirst("id");
                 if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int userId))
                 {
                     return userId;

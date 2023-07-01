@@ -278,8 +278,10 @@ signInForm.addEventListener("submit", function (event) {
       // Armazena os dados em localStorage
       localStorage.setItem('userData', JSON.stringify(data));
 
+      console.log(document.cookie);
+
       // Redirecionar para outra página após o login bem-sucedido
-      window.location.href = "../testToken.html";
+      //window.location.href = "../testToken.html";
     })
     .catch(error => {
       // Bloco que lida com erros de requisição
