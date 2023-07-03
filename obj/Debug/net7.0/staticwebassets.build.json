@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "XDT2dryvkWVhk8jyBfWUMYh1k9qxElKkl5RpvidRsp8=",
+  "Hash": "dLGwSyERB7nnYtOlrrYnEb0bQEvqlYRfk9Z/CBshXMo=",
   "Source": "QuackAPI1",
   "BasePath": "_content/QuackAPI1",
   "Mode": "Default",
@@ -204,12 +204,12 @@
       "OriginalItemSpec": "wwwroot\\login\\login.js"
     },
     {
-      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.css",
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.css",
       "SourceId": "QuackAPI1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
       "BasePath": "_content/QuackAPI1",
-      "RelativePath": "profile-page/profile.css",
+      "RelativePath": "profile-page/bracketgenerator/profile.css",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -218,15 +218,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\profile-page\\profile.css"
+      "OriginalItemSpec": "wwwroot\\profile-page\\bracketgenerator\\profile.css"
     },
     {
-      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.html",
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.html",
       "SourceId": "QuackAPI1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
       "BasePath": "_content/QuackAPI1",
-      "RelativePath": "profile-page/profile.html",
+      "RelativePath": "profile-page/bracketgenerator/profile.html",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -235,15 +235,15 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\profile-page\\profile.html"
+      "OriginalItemSpec": "wwwroot\\profile-page\\bracketgenerator\\profile.html"
     },
     {
-      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\profile.js",
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.js",
       "SourceId": "QuackAPI1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
       "BasePath": "_content/QuackAPI1",
-      "RelativePath": "profile-page/profile.js",
+      "RelativePath": "profile-page/bracketgenerator/profile.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -252,7 +252,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\profile-page\\profile.js"
+      "OriginalItemSpec": "wwwroot\\profile-page\\bracketgenerator\\profile.js"
     },
     {
       "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\testToken.html",

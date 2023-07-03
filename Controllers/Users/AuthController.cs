@@ -25,7 +25,7 @@ namespace Quack.Controllers
         }
 
 
-        [HttpPost("auth/register")]
+        [HttpPost("register")]
         public IActionResult Register(Usuario user)
         {
             // Verifique se o e-mail já está registrado
@@ -81,7 +81,7 @@ namespace Quack.Controllers
 
 
 
-        [HttpPost("auth/login")]
+        [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
             string email = request.email;
@@ -134,7 +134,7 @@ namespace Quack.Controllers
 
 
 
-        [HttpPost("auth/logout")]
+        [HttpPost("logout")]
         [Authorize]
         public IActionResult Logout()
         {
@@ -153,148 +153,8 @@ namespace Quack.Controllers
 
 
 
-
-
-        [HttpPut("users/change-password")]
-        [Authorize]
-        public IActionResult ChangePassword([FromBody] ChangePasswordRequest request)
-        {
-            // Obtém o ID do usuário atualmente autenticado
-            int userId = ObterIdUsuarioAtual();
-
-            // Verifica se o usuário existe
-            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
-            if (user == null)
-            {
-                return BadRequest("Usuário não encontrado.");
-            }
-
-            // Verifica se a senha atual fornecida é válida
-            bool validPass = HashTool.ValidateArgon2Hash(request.senhaAtual, user.Senha);
-            if (!validPass)
-            {
-                RegistarAtividade(user.Id, "Falha na atualização de senha", "Tentativa de atualização de senha com senha atual inválida");
-                return Unauthorized("Senha atual inválida.");
-            }
-
-            // Gera um novo hash de senha para a nova senha fornecida
-            string newSalt = HashTool.GerarSalt();
-            string novoHashSenha = HashTool.GenerateArgon2Hash(request.novaSenha, newSalt);
-
-            // Atualiza a senha do usuário
-            user.Senha = novoHashSenha;
-            _context.SaveChanges();
-
-            RegistarAtividade(user.Id, "Atualização de Senha", "Senha atualizada com sucesso");
-
-            return Ok("Senha atualizada com sucesso.");
-        }
-
-
-
-
-
-        [HttpPatch("users/profile-update")]
-        [Authorize]
-        public IActionResult UpdateProfile(Usuario userData)
-        {
-            // Busca o Id do usuário autenticado
-            int userId = ObterIdUsuarioAtual();
-
-            // Verifica se o usuário existe no banco de dados
-            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
-            if (user == null)
-            {
-                return BadRequest("Usuário não encontrado.");
-            }
-
-            // Atualiza os dados do perfil do usuário
-            user.Nome = userData.Nome;
-            user.Email = userData.Email;
-            _context.SaveChanges();
-
-            RegistarAtividade(userId, "Atualização de perfil", "O usuário atualizou o registro de suas informações pessoais na plataforma");
-
-            return Ok("Perfil atualizado com sucesso.");
-        }
-
-
-
-
-
-
-        [HttpPut("users/profile-pic")]
-        [Authorize]
-        public IActionResult NewProfileImage([FromBody] byte[] fotoPerfil)
-        {
-            int userId = ObterIdUsuarioAtual();
-
-            // Verifica se o usuário existe
-            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
-            if (user == null)
-            {
-                return NotFound("Usuário não encontrado.");
-            }
-
-            // Compacta a imagem recebida antes de salvá-la no banco de dados
-            byte[] compressedImage = CompressImage(fotoPerfil);
-
-            // Atualiza a imagem de perfil do usuário
-            user.FotoPerfil = compressedImage;
-            _context.SaveChanges();
-
-            RegistarAtividade(userId, "Atualização de foto de perfil", "O usuário alterou sua foto de perfil");
-
-            return Ok("Imagem de perfil atualizada com sucesso.");
-        }
-
-
-
-
-        // Método para compactar uma imagem
-        private byte[] CompressImage(byte[] imageData)
-        {
-            using (var imageStream = new MemoryStream(imageData))
-            {
-                // Carrega a imagem original em um objeto Image
-                var originalImage = Image.FromStream(imageStream);
-
-                // Cria um objeto EncoderParameters para definir a qualidade de compactação
-                var encoderParams = new EncoderParameters(1);
-                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 85L); // Defina a qualidade desejada (0-100)
-
-                // Obtem o codec JPEG
-                var jpegCodec = GetEncoderInfo(ImageFormat.Jpeg);
-
-                // Cria um novo MemoryStream para salvar a imagem compactada
-                using (var compressedStream = new MemoryStream())
-                {
-                    // Salva a imagem compactada no MemoryStream usando o codec JPEG e as configurações definidas
-                    originalImage.Save(compressedStream, jpegCodec, encoderParams);
-
-                    // Retorna o array de bytes da imagem compactada
-                    return compressedStream.ToArray();
-                }
-            }
-        }
-
-        // Método auxiliar para obter informações do codec de um formato de imagem específico
-        private ImageCodecInfo GetEncoderInfo(ImageFormat format)
-        {
-            var codecs = ImageCodecInfo.GetImageEncoders();
-            foreach (var codec in codecs)
-            {
-                if (codec.FormatID == format.Guid)
-                {
-                    return codec;
-                }
-            }
-            return null;
-        }
-
-
         // Método para obter a imagem de perfil do usuário
-        private byte[]? GetProfileImage(int userId)
+        public byte[]? GetProfileImage(int userId)
         {
             // Lógica para recuperar a imagem de perfil do usuário do banco de dados
             var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
@@ -327,6 +187,7 @@ namespace Quack.Controllers
             }
         }
 
+
         // Método para o registro de logs
         private void RegistarAtividade(int usuarioId, string tipoEvento, string descricao)
         {
@@ -357,7 +218,7 @@ namespace Quack.Controllers
         }
 
         // Método para obter o ID do usuário atualmente logado
-        private int ObterIdUsuarioAtual()
+        public int ObterIdUsuarioAtual()
         {
             // Verifique se o usuário está autenticado
             if (User.Identity.IsAuthenticated)

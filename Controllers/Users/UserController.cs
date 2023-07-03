@@ -2,14 +2,20 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Authorization;
+using System.Drawing;
+using System.Drawing.Imaging;
+using Quack.Authenticate;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
+using Quack.Controllers;
+using System.Security.Claims;
+
 
 namespace Quack.Controllers
 {
-    // Classe de manipulação geral de dados de usuários
+    // Classe controladora de autenticação do usuário
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/users")]
     public class UserController : ControllerBase
     {
         private readonly DataContext _context;
@@ -19,92 +25,240 @@ namespace Quack.Controllers
             _context = context;
         }
 
-        // GET api/user/list
-        [HttpGet("list")]
+        [HttpGet("get-user")]
         [Authorize]
-        public IActionResult GetUsers()
+        public IActionResult GetUser()
         {
-            var users = _context.usuarios.ToList();
-            return Ok(users);
-        }
+            // Obtém o ID do usuário atualmente autenticado
+            int userId = ObterIdUsuarioAtual();
 
-        // GET api/user/list
-        [HttpGet("logs")]
-
-        public IActionResult GetLogs()
-        {
-            var activity = _context.registroatividade.ToList();
-            return Ok(activity);
-        }
-
-
-
-        // GET api/user/{id}
-        [HttpGet("{id}")]
-        public IActionResult GetUser(int id)
-        {
-            var user = _context.usuarios.Find(id);
+            // Verifica se o usuário existe
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return NotFound();
+                return BadRequest("Usuário não encontrado.");
             }
-            return Ok(user);
+
+            // Obtém a imagem de perfil do usuário
+            var profilePic = GetProfileImage(user.Id);
+
+            // Retorna os dados do usuário
+            return Ok(new
+            {
+                user.Nome,
+                user.Email,
+                FotoPerfil = profilePic,
+                user.Torneios
+            });
         }
 
-        // POST api/user/novousuario
-        [HttpPost("newUser")]
-        public IActionResult CreateUser(Usuario newUser)
-        {
-            _context.usuarios.Add(newUser);
-            _context.SaveChanges();
-            return Ok(newUser);
-        }
 
-        // PUT api/user/{id}
-        [HttpPut("{id}")]
+
+        [HttpPut("change-password")]
         [Authorize]
-        public IActionResult UpdateUser(int id, Usuario updatedUser)
+        public IActionResult ChangePassword([FromBody] ChangePasswordRequest request)
         {
-            var user = _context.usuarios.Find(id);
+            // Obtém o ID do usuário atualmente autenticado
+            int userId = ObterIdUsuarioAtual();
+
+            // Verifica se o usuário existe
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return NotFound();
+                return BadRequest("Usuário não encontrado.");
             }
 
-            // Atualize as propriedades do usuário existente com os valores do updatedUser
-            user.Nome = updatedUser.Nome;
-            user.Email = updatedUser.Email;
-            user.Senha = updatedUser.Senha;
-            user.FotoPerfil = updatedUser.FotoPerfil;
+            // Verifica se a senha atual fornecida é válida
+            bool validPass = HashTool.ValidateArgon2Hash(request.senhaAtual, user.Senha);
+            if (!validPass)
+            {
+                RegistarAtividade(user.Id, "Falha na atualização de senha", "Tentativa de atualização de senha com senha atual inválida");
+                return Unauthorized("Senha atual inválida.");
+            }
 
+            // Gera um novo hash de senha para a nova senha fornecida
+            string newSalt = HashTool.GerarSalt();
+            string novoHashSenha = HashTool.GenerateArgon2Hash(request.novaSenha, newSalt);
+
+            // Atualiza a senha do usuário
+            user.Senha = novoHashSenha;
             _context.SaveChanges();
-            return Ok(user);
+
+            RegistarAtividade(user.Id, "Atualização de Senha", "Senha atualizada com sucesso");
+
+            return Ok("Senha atualizada com sucesso.");
         }
 
-        // DELETE api/user/{id}
-        [HttpDelete("{id}")]
+
+
+
+
+        [HttpPut("profile-update")]
         [Authorize]
-        public IActionResult DeleteUser(int id)
+        public IActionResult UpdateProfile(Usuario userData)
         {
-            var user = _context.usuarios.Find(id);
+            // Busca o Id do usuário autenticado
+            int userId = ObterIdUsuarioAtual();
+
+            bool fotoAlter = false;
+            if (userData.FotoPerfil != null)
+            {
+                fotoAlter = true; // Foto de perfil alterada
+            }
+
+            // Verifica se o usuário existe no banco de dados
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
             if (user == null)
             {
-                return NotFound();
+                return BadRequest("Usuário não encontrado.");
             }
 
-            // Excluir os registros de atividade do usuário
-            var registrosAtividade = _context.registroatividade.Where(r => r.UsuarioId == id).ToList();
-            if (registrosAtividade.Count > 0)
+            if (fotoAlter == true)
             {
-                _context.registroatividade.RemoveRange(registrosAtividade);
-                _context.SaveChanges();
+                byte[] compressedPhoto = CompressImage(userData.FotoPerfil);
+                user.FotoPerfil = compressedPhoto;
             }
 
-
-            _context.usuarios.Remove(user);
+            // Atualiza os dados do perfil do usuário
+            user.Nome = userData.Nome;
+            user.Email = userData.Email;
             _context.SaveChanges();
-            return Ok("Usuário deletado com sucesso");
+
+            RegistarAtividade(userId, "Atualização de perfil", "O usuário atualizou o registro de suas informações pessoais na plataforma");
+            if (fotoAlter == true) { RegistarAtividade(userId, "Atualização de foto de perfil", "O usuário alterou sua foto de perfil"); }
+
+            return Ok("Perfil atualizado com sucesso.");
         }
+
+
+
+
+
+
+        // Método para compactar uma imagem
+        private byte[] CompressImage(byte[] imageData)
+        {
+            using (var imageStream = new MemoryStream(imageData))
+            {
+                // Carrega a imagem original em um objeto Image
+                var originalImage = Image.FromStream(imageStream);
+
+                // Cria um objeto EncoderParameters para definir a qualidade de compactação
+                var encoderParams = new EncoderParameters(1);
+                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 90L); // Defina a qualidade desejada (0-100)
+
+                // Obtem o codec JPEG
+                var jpegCodec = GetEncoderInfo(ImageFormat.Jpeg);
+
+                // Cria um novo MemoryStream para salvar a imagem compactada
+                using (var compressedStream = new MemoryStream())
+                {
+                    // Salva a imagem compactada no MemoryStream usando o codec JPEG e as configurações definidas
+                    originalImage.Save(compressedStream, jpegCodec, encoderParams);
+
+                    // Retorna o array de bytes da imagem compactada
+                    return compressedStream.ToArray();
+                }
+            }
+        }
+
+        // Método auxiliar para obter informações do codec de um formato de imagem específico
+        private ImageCodecInfo GetEncoderInfo(ImageFormat format)
+        {
+            var codecs = ImageCodecInfo.GetImageEncoders();
+            foreach (var codec in codecs)
+            {
+                if (codec.FormatID == format.Guid)
+                {
+                    return codec;
+                }
+            }
+            return null;
+        }
+
+
+        // Método para obter a imagem de perfil do usuário
+        private byte[]? GetProfileImage(int userId)
+        {
+            // Lógica para recuperar a imagem de perfil do usuário do banco de dados
+            var user = _context.usuarios.FirstOrDefault(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return null;
+            }
+
+            using (var imageStream = new MemoryStream(user.FotoPerfil))
+            {
+                if (imageStream.Length == 0)
+                {
+                    return null;
+                }
+
+                try
+                {
+                    var image = Image.FromStream(imageStream);
+                    using (var outputStream = new MemoryStream())
+                    {
+                        image.Save(outputStream, ImageFormat.Jpeg);
+                        return outputStream.ToArray();
+                    }
+                }
+                catch (ArgumentException)
+                {
+                    return null; // A imagem não pôde ser criada a partir do fluxo de memória
+                }
+            }
+        }
+
+
+        // Método para o registro de logs
+        private void RegistarAtividade(int usuarioId, string tipoEvento, string descricao)
+        {
+            RegistroAtividade log = new RegistroAtividade
+            {
+                DataHora = DateTime.Now,
+                UsuarioId = usuarioId,
+                TipoEvento = tipoEvento,
+                Descricao = descricao,
+                IPCliente = ObterIpCliente()
+            };
+
+            _context.registroatividade.Add(log);
+            _context.SaveChanges();
+        }
+
+        // Método para obter o IP do cliente
+        private string ObterIpCliente()
+        {
+            string? ip = HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+
+            if (string.IsNullOrEmpty(ip))
+            {
+                ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+            }
+
+            return ip ?? "Endereço IP desconhecido";
+        }
+
+        // Método para obter o ID do usuário atualmente logado
+        private int ObterIdUsuarioAtual()
+        {
+            // Verifique se o usuário está autenticado
+            if (User.Identity.IsAuthenticated)
+            {
+                //Obtenha o ID do usuário a partir das informações do token de autenticação
+                var userIdClaim = User.FindFirst("id");
+                if (userIdClaim != null && int.TryParse(userIdClaim.Value, out int userId))
+                {
+                    return userId;
+                }
+            }
+            // Caso não seja possível obter o ID do usuário atualmente logado, retorna um valor padrão
+            return 0;
+        }
+
 
     }
+
 }
