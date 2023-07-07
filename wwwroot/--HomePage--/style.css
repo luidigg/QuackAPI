@@ -1,0 +1,626 @@
+/* Cores do site */
+:root {
+  --cor-primaria: #20a829;
+  --cor-secundaria: #81049a;
+  --cor-destaque: #d89c18;
+  --cor-escrita: #fff;
+}
+
+/* Suavização da ancora */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/*///////////////////////////START-HEADER////////////////////////////////////////*/
+
+.navbar {
+  background-color: transparent;
+  /* Define o fundo transparente */
+  backdrop-filter: blur(150px);
+  /* Adiciona o efeito de desfoque ao fundo */
+  -webkit-backdrop-filter: blur(150px);
+  /* Suporte para navegadores baseados em WebKit */
+  height: 100px;
+}
+
+.navbar-brand,
+.navbar-nav .nav-item .nav-link {
+  color: rgb(235, 235, 235);
+}
+
+.navbar-nav {
+  margin: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.navbar-nav .nav-item {
+  text-align: center;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+  color: #2ade48;
+}
+
+#projects {
+  position: relative;
+  display: inline-block;
+  color: #2ade48;
+  text-decoration: none;
+}
+
+#projects::after {
+  content: '';
+  position: absolute;
+  width: 50%;
+  left: 25%;
+  border-bottom: 3px solid #2ade48;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+#projects:hover::after {
+  transform: scaleX(1);
+}
+
+
+.d-flex {
+  margin-right: 10%;
+  border-left: 20%;
+  color: #2ade48;
+  align-items: center;
+}
+
+.toggler-control .custom-toggler {
+  background-color: #27bd56;
+  /* Cor de fundo do botão */
+  color: #27bd56;
+  border: solid;
+  border-width: 3px;
+  border-radius: 7px;
+}
+
+.toggler-control {
+  padding: 4px;
+}
+
+@media (max-width: 985px) {
+  .navbar-collapse {
+    display: flex;
+    flex-direction: column;
+    height: 45vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    border-radius: 9px;
+    z-index: 10000;
+    animation-duration: 0.5s; /* Duração da animação */
+    animation-timing-function: ease-in-out;
+
+    padding-top: 33px;
+    padding-bottom: 33px;
+  }
+
+
+  .navbar-collapse.show {
+    height: 100%; /* Define a altura do menu para ocupar toda a tela */
+    animation-name: slideIn;
+  }
+
+  @keyframes slideIn {
+    0% {
+      transform: translateY(0); /* Posição inicial fora da tela */
+    }
+    100% {
+      transform: translateY(0); /* Posição final dentro da tela */
+    }
+  }
+
+  .navbar-collapse.collapsing {
+    height: 0; /* Altura zero para iniciar o colapso */
+    animation-name: slideOut;
+  }
+
+  @keyframes slideOut {
+    0% {
+      transform: translateY(0); /* Posição inicial dentro da tela */
+    }
+    100% {
+      transform: translateY(0); /* Posição final fora da tela */
+    }
+  }
+
+  .navbar-collapse.collapsed {
+    display: none; /* Oculta o menu quando totalmente colapsado */
+  }
+
+  .navbar-collapse .navbar-nav .nav-link {
+    display: block;
+    margin: 10px 0;
+    color: #ffffff;
+    /* Cor do texto */
+    text-align: center;
+  }
+
+  .d-flex {
+    margin-right: 2px;
+    margin-left: 2px;
+    color: #2ade48;
+    align-items: center;
+  }
+}
+
+.d-flex button {
+  font-weight: 700;
+  color: #2ade48;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: solid;
+  border-radius: 5px;
+}
+
+.d-flex button:hover {
+  background-color: #2ade48;
+  color: #ffffff;
+}
+
+.navbar-brand .logo-image {
+  width: 300px;
+  height: auto;
+  margin-left: 10px;
+}
+
+@media (max-width: 467px) {
+  .navbar-brand .logo-image {
+    content: url('Imagens/IconPurple.png');
+    width: 80px;
+    height: auto;
+    margin-left: 10px;
+  }
+
+  .toggler-control .custom-toggler {
+    background-color: #cd07f4;
+    /* Cor de fundo do botão */
+    color: #cd07f4;
+    border: solid;
+    border-width: 3px;
+    border-radius: 7px;
+  }
+}
+
+
+/*/////////////////////////////END-HEADER//////////////////////////////////////*/
+
+
+
+
+
+/*///////////////////////////////FRASE CENTRAL START//////////////////////////*/
+.central {
+  background-size: auto;
+  background-position: left;
+  height: 50vh;
+  padding-right: 300px;
+  margin-left: 5%;
+  margin-top: 350px;
+  color: #fff;
+}
+
+.central h1 {
+  font-size: 90px;
+  margin-right: 100px;
+  color: #fff;
+}
+
+.central h2 {
+  font-size: 20px;
+}
+
+.link1 {
+  color: var(--cor-escrita);
+  text-decoration: none;
+  animation: trocaDeCor 4s infinite;
+}
+
+@keyframes trocaDeCor {
+  0% {
+    color: #55ff55;
+  }
+
+  25% {
+    color: yellow;
+  }
+
+  50% {
+    color: #8484f7;
+  }
+
+  75% {
+    color: rgb(254, 75, 75);
+  }
+
+  100% {
+    color: #55ff55;
+  }
+}
+
+.text-effect {
+  position: relative;
+}
+
+.text-effect::before,
+.text-effect::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.text-effect::before {
+  color: #55ff55;
+  text-shadow: 0 0 5px #8ef18e;
+  animation: trocaDeCor 5s infinite;
+}
+
+.text-effect::after {
+  color: transparent;
+  text-shadow: none;
+}
+
+
+@media (max-width:1200px) {
+  .central h1 {
+    font-size: 70px;
+  }
+
+  .central {
+    padding-right: 250px;
+  }
+}
+
+@media (max-width:965px) {
+  .central h1 {
+    font-size: 55px;
+  }
+
+  .central {
+    padding-right: 200px;
+  }
+}
+
+@media (max-width:685px) {
+  .central h1 {
+    font-size: 40px;
+  }
+
+  .central {
+    padding-right: 100px;
+  }
+}
+
+@media (max-width:485px) {
+  .central h1 {
+    font-size: 40px;
+  }
+
+  .central {
+    padding-right: 60px;
+  }
+}
+
+@media (max-width:358px) {
+  .central h1 {
+    font-size: 30px;
+
+  }
+
+  .central {
+    padding-right: 10px;
+  }
+}
+
+
+
+/*///////////////////////////////FRASE CENTRAL END//////////////////////////*/
+
+
+
+
+/*/////////////////////////TEAM CARDS START//////////////////////////////*/
+.team-boxed {
+  color: #f0f0f0;
+  background-image: url(Imagens/backgroung8.jpg);
+}
+
+.team-boxed p {
+  color: #888888;
+}
+
+.team-boxed h2 {
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding-top: 40px;
+  color: inherit;
+  font-size: 75px;
+}
+
+@media (max-width:767px) {
+  .team-boxed h2 {
+    margin-bottom: 25px;
+    padding-top: 25px;
+    font-size: 65px;
+  }
+}
+
+.team-boxed .intro {
+  max-width: 500px;
+  margin: 0 auto;
+  padding-top: 10%;
+}
+
+.team-boxed .intro p {
+  margin-bottom: 0;
+  font-size: 13px;
+  color: #e7e7e7;
+}
+
+.team-boxed .people {
+  padding: 50px 0;
+}
+
+.team-boxed .item {
+  text-align: center;
+}
+
+.team-boxed .item .box {
+  text-align: center;
+  padding: 30px;
+  background-color: #4126b825;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  min-height: 500px;
+}
+
+.team-boxed .item .name {
+  font-weight: bold;
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: inherit;
+}
+
+.team-boxed .item .title {
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #777777;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.team-boxed .item .description {
+  font-size: 15px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.team-boxed .item img {
+  max-width: 160px;
+  aspect-ratio: 1/1; /* Mantém a proporção 1:1 */
+}
+
+.team-boxed .social {
+  font-size: 18px;
+  color: #6d6d6d;
+}
+
+
+.team-boxed .social a {
+  color: inherit;
+  margin: 0 10px;
+  display: inline-block;
+  opacity: 0.7;
+}
+
+.team-boxed .social a:hover {
+  opacity: 1;
+}
+
+/*/////////////////////////TEAM CARDS END//////////////////////////////*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*////////////SOCIAL ICONS START////////////*/
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.social-icons a:hover {
+  color: #757575;
+}
+
+/*//////////////SOCIAL ICONS END/////////////*/
+
+
+
+
+
+
+
+
+/*/////////////////////////////////SEÇÃO SOBRE START//////////////////////////////////////*/
+.sobre-section {
+  text-align: left;
+  background-image: url(Imagens/background-blue-down.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  height: 856px;
+  width: auto;
+  padding-bottom: 250px;
+  padding-top: 100px;
+  padding-right: 15%;
+}
+
+.sobre-section p {
+  font-size: 22px;
+  padding-left: 50px;
+}
+
+.sobre-title {
+  font-size: 76px;
+  padding-bottom: 50px;
+  padding-left: 50px;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+}
+
+@media (max-width:1100px) {
+
+  .duck-emoji,
+  .duck-line {
+    display: none;
+  }
+
+}
+
+@media (max-width:657px) {
+
+  .sobre-section p {
+    font-size: 18px;
+  }
+
+  .sobre-title {
+    font-size: 65px;
+    text-align: center;
+  }
+
+}
+
+
+@media (max-width:447px) {
+
+  .sobre-section p {
+    font-size: 15px;
+  }
+
+}
+
+@media (max-width:377px) {
+
+  .sobre-section p {
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width:277px) {
+
+  .sobre-section p {
+    font-size: 10px;
+  }
+
+}
+
+
+.duck-line {
+  margin-top: 80px;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.duck-emoji {
+  font-size: 85px; /* Ajuste o valor para alterar o tamanho do emoji */
+}
+
+/*/////////////////////////////////SEÇÃO SOBRE END//////////////////////////////////////*/
+
+
+
+
+
+
+
+
+
+
+
+
+/*///////////////////////////////BODY START//////////////////////////*
+/* Estilos gerais para o corpo do documento */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-image: url('Imagens/background-gradient-lights2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Dá uma escurecida na imagem de fundo*/
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.427);
+  z-index: -1;
+}
+
+
+
+h1 {
+  font-size: 80px;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+h2 {
+  font-size: 25px;
+  color: #fff
+}
+
+h3 {
+  font-size: 10px;
+  color: #fff
+}
+
+p {
+  line-height: 1.7;
+  color: #fff
+}
+
+/*///////////////////////////////BODY END//////////////////////////*/

@@ -1,0 +1,45 @@
+/* Estilos para o player */
+.plyr--audio {
+    border: none;
+    width: 150px;
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+  }
+  
+  /* Estilos para o ícone de play/pause */
+  .plyr--audio .plyr__controls .plyr__control--overlaid {
+    background: none;
+    color: #fff;
+  }
+  
+  .plyr--audio .plyr__controls .plyr__control--overlaid:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Estilos para o tempo atual e a duração */
+  .plyr--audio .plyr__controls .plyr__time {
+    color: #fff;
+  }
+  
+  .plyr--audio .plyr__controls .plyr__time--current,
+  .plyr--audio .plyr__controls .plyr__time--duration {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    padding: 0 4px;
+    margin: 0 2px;
+  }
+  
+  .plyr--audio .plyr__controls .plyr__progress--played,
+  .plyr--audio .plyr__controls .plyr__progress--buffer {
+    background-color: #fff;
+  }
+  
+  .plyr--audio .plyr__controls .plyr__progress--buffer {
+    opacity: 0.5;
+  }
+  
+  /* Estilos para a barra de progresso */
+  .plyr--audio .plyr__progress--played {
+    background-color: #ff4500;
+  }

@@ -1,0 +1,178 @@
+* {
+  text-align: center;
+  font-family: "Impact, fantasy", sans-serif;
+  color: #fffffff6;
+  text-shadow: 1px 1px 1px rgb(0, 0, 0);
+  font-size: 50px;
+}
+
+body {
+  background-image: url('./imagens/BackgroundTest.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr repeat(12, minmax(auto, 60px)) 1fr;
+  grid-gap: 40px;
+  padding: 20px 0;
+  padding-bottom: 5px;
+}
+
+.text--medium {
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.cards {
+  grid-column: 2 / span 12;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(auto, 60px));
+  grid-gap: 40px;
+  margin-top: 10px;
+}
+
+h7{
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 40px;
+}
+
+.card {
+  grid-column-end: span 4;
+  display: flex;
+  flex-direction: column;
+  background-color: #4d19416e;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+  border-radius: 8px;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+}
+
+.card__image-container {
+  width: 100%;
+  padding-top: 56.25%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+}
+
+.card__image-container img {
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card__content {
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  display: flex; /* Adicionado */
+  flex-direction: column; /* Adicionado */
+  justify-content: space-between; /* Adicionado */
+  margin-top: auto;
+}
+
+.card__title {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card__info {
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.card__price {
+  margin-left: auto;
+  padding: 5px 20px;
+  background-color: #184720;
+  border-radius: 20px;
+}
+
+@media only screen and (max-width: 1000px) {
+  .card {
+    grid-column-end: span 6;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  main {
+    grid-gap: 20px;
+  }
+
+  .card {
+    grid-column-end: span 12;
+  }
+
+}
+
+@media only screen and (max-width: 500px) {
+  main {
+    grid-template-columns: 10px repeat(6, 1fr) 10px;
+    grid-gap: 10px;
+  }
+
+  .cards {
+    grid-column: 2 / span 6;
+    grid-template-columns: repeat(6, 1fr);
+    grid-gap: 20px;
+  }
+
+  .card {
+    grid-column-end: span 6;
+  }
+
+
+  .changing-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .arrow-container {
+    margin-left: 10px; /* Diminui a margem esquerda da seta */
+  }
+  
+  .arrow-container img {
+    opacity: 0;
+  }
+  
+  .title {
+    flex: 1;
+    text-align: center;
+    font-size: 40px; /* Diminui o tamanho do título */
+  }
+
+}
+
+.changing-text {
+  display: flex;
+  align-items: center;
+}
+
+.arrow-container {
+  margin-left: 25px;
+  padding: 1px;
+  z-index: 9997;
+}
+
+.arrow-container img{
+  width: 60px;
+  height: auto;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  margin-left: -86px;
+}

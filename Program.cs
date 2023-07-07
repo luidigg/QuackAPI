@@ -3,6 +3,7 @@ using Quack;
 
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.FileProviders;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,6 +38,17 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
+
+// Obter o caminho absoluto para o diretório wwwroot
+var wwwrootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+// Adicionar o middleware para servir arquivos estáticos
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(wwwrootPath),
+    RequestPath = ""
+});
+
 
 // Configure the HTTP request pipeline.
 app.UseHttpsRedirection();

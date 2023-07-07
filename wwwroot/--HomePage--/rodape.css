@@ -1,0 +1,36 @@
+/* Estilizando o rodapé */
+footer {
+    background: radial-gradient(#0f093a, #000);
+    color: #fff;
+    padding: 10px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+#sobre-img {
+    width: auto;
+    height: 100px;
+    margin: 20px;
+}
+
+.easter {
+    cursor: pointer;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+

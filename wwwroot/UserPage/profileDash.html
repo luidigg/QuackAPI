@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheQuackSquad - Profile</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+
+    <link href="profileDash.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="user-card-full">
+        <div class="user-profile col-sm-4">
+            <div class="card-block">
+                <div class="m-b-25">
+                    <img src="https://static.vecteezy.com/system/resources/previews/009/734/569/original/default-avatar-profile-icon-social-media-user-photo-vector.jpg"
+                        class="img-radius" alt="User-Profile-Image" id="profile-image">
+                </div>
+
+                <h1 class="f-w-600" id="usernameBig">Null</h1>
+
+                <i class=" mdi mdi-square-edit-outline feather icon-edit m-t-10 f-16"></i>
+
+                <ul class="user-info list-unstyled m-t-40 m-b-10">
+                    <li>
+                        <div class="row" onclick="openPopupInfo()">
+                            <div class="col-sm-4 f-w-600 field">Nome</div>
+                            <div class="col-sm-8">
+                                <span class="editable-field text-muted" contenteditable="false"
+                                    onkeydown="limitCharacters(event, 23)" id="username">Null</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <div class="division"></div>
+
+                    <li>
+                        <div class="row" onclick="openPopupInfo()">
+                            <div class="col-sm-4 f-w-600 field">Email</div>
+                            <div class=" col-sm-8">
+                                <span class="editable-field text-muted" contenteditable="false"
+                                    onkeydown="limitCharacters(event, 23)" id="useremail">null@null.com</span>
+                            </div>
+                        </div>
+                    </li>
+
+                    <div class="division"></div>
+
+                    <li>
+                        <div class="row" onclick="openPopupPass()">
+                            <div class="col-sm-4 f-w-600 field"">Senha</div>
+                            <div class=" col-sm-8">
+                                <span class="editable-field text-muted" contenteditable="false"
+                                    onkeydown="limitCharacters(event, 23)">🦆🦆🦆🦆🦆🦆🦆</span>
+                                    <!--Caracteres de senha padrão: •••••••••••••••••••••••• -->
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="box">
+                    <div class="clock">
+                        <!--<div class="center-dot"></div>-->
+                        <span class="hours"></span>
+                        <span class="minutes"></span>
+                    </div>
+                    <div class="date">
+                        <div id="daymonth"></div>
+                        <div id="year"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-sup">
+            <div class="tournaments-area">
+                <h1>
+                    <span class="desktop-only">🦆🏆⠀⠀⠀</span>
+                    Meus torneios
+                    <span class="desktop-only">⠀⠀⠀🏆🦆</span>
+                </h1>
+            </div>
+            <div class="tour-cards">
+                <div class="card-1" onclick="openPopup()">
+                    <div class="card-img">
+                        <img
+                            src="https://images.unsplash.com/photo-1557683311-eac922347aa1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" />
+                    </div>
+                    <div class="card-title title-white">
+                        <p>+</p>
+                    </div>
+                </div>
+
+                <!--<div class="card-1">
+                    <div class="card-img">
+                        <img src="https://api.time.com/wp-content/uploads/2020/02/GettyImages-968285254.jpg" />
+                    </div>
+                    <div class="card-title title-white">
+                        <p>Torneio 1</p>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+
+        <div id="popup" class="popup">
+            <div class="popup-content">
+                <span class="close-button" onclick="closePopup()">&times;</span>
+                <h2>Vai jogar o quê?</h2>
+                <input type="text" id="tournament-name" placeholder="Nome do torneio" />
+                <textarea rows="4" id="tournament-teams" placeholder="Equipes participantes (uma por linha)"></textarea>
+                <button onclick="saveTournamentName()">Criar</button>
+            </div>
+        </div>
+
+        <div id="popupInfo" class="popup">
+            <div class="popup-content">
+                <span class="close-button" onclick="closePopupInfo()">&times;</span>
+                <h2>Editar perfil</h2>
+                <input type="name" id="new-name" placeholder="Novo Nome" />
+                <input type="email" id="new-email" placeholder="Novo Email" />
+                <input type="file" id="new-photo" accept="image/*" />
+                <button onclick="updateInformation()">Salvar</button>
+            </div>
+        </div>
+
+        <div id="popupPass" class="popup">
+            <div class="popup-content">
+                <span class="close-button" onclick="closePopupPass()">&times;</span>
+                <h2>Atualizar senha</h2>
+                <input type="password" id="current-password" placeholder="Senha Atual" />
+                <input type="password" id="new-password" placeholder="Nova Senha" />
+                <button onclick="updatePass()">Atualizar</button>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data-10-year-range.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+    <!-- Script do relógio -->
+    <script>
+        function updateTime() {
+            var date = moment();
+            var year = date.year();
+            var month = date.month();
+            var day = date.date();
+            var months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+            document.getElementById('daymonth').innerHTML = months[month] + " " + day;
+            document.getElementById('year').innerHTML = year;
+
+            var clockH = document.querySelector(".hours");
+            var clockM = document.querySelector(".minutes");
+
+            var seconds = date.seconds() * 6;
+            var minutes = date.minutes() * 6 + seconds / 60;
+            var hours = (date.hours() % 12) * 30 + minutes / 12;
+
+            clockH.style.transform = "rotate(" + hours + "deg)";
+            clockM.style.transform = "rotate(" + minutes + "deg)";
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+
+    <!-- Script de limitação de caracteres nos campos-->
+    <script>
+        function limitCharacters(event, maxLength) {
+            if (event.target.textContent.length > maxLength && event.key !== 'Backspace') {
+                event.preventDefault();
+            }
+        }
+
+        function limitCharacters2(element, maxLength) {
+            if (element.textContent.length > maxLength) {
+                element.textContent = element.textContent.slice(0, maxLength);
+            }
+        }
+    </script>
+
+    <script src="profileData.js"></script>
+
+</body>
+
+</html>

@@ -89,7 +89,7 @@ namespace Quack.Models
         public string Nome { get; set; }
         public string Email { get; set; }
         public string Senha { get; set; }
-        public byte[] FotoPerfil { get; set; }
+        public string FotoPerfil { get; set; }
 
         // Relações de um pra muitos no DB
         public ICollection<Torneio> Torneios { get; set; }

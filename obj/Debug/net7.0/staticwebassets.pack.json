@@ -1,64 +1,416 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\errorPages\\404.css",
-      "PackagePath": "staticwebassets\\errorPages\\404.css"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\BackgroundTest.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\BackgroundTest.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\errorPages\\Error404.html",
-      "PackagePath": "staticwebassets\\errorPages\\Error404.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\BackgroundTest2.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\BackgroundTest2.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\background-gradient-lights2.jpg",
-      "PackagePath": "staticwebassets\\imgs\\background-gradient-lights2.jpg"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\BigLogoPurple.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\BigLogoPurple.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\confused-duck-404.jpg",
-      "PackagePath": "staticwebassets\\imgs\\confused-duck-404.jpg"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\BigLogoSemFundo.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\BigLogoSemFundo.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\imgs\\confused-duck-cut-404.jpg",
-      "PackagePath": "staticwebassets\\imgs\\confused-duck-cut-404.jpg"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\HorizontaLogoSemFundo2.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\HorizontaLogoSemFundo2.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.css",
-      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.css"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\HorizontaLogoSemFundo3.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\HorizontaLogoSemFundo3.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.html",
-      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\Icon.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\Icon.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login-smartphone\\login-small.js",
-      "PackagePath": "staticwebassets\\login\\login-smartphone\\login-small.js"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\IconPurple.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\IconPurple.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.css",
-      "PackagePath": "staticwebassets\\login\\login.css"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\IconPurpleBlack.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\IconPurpleBlack.png"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.html",
-      "PackagePath": "staticwebassets\\login\\login.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\background-blue-down.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\background-blue-down.jpg"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\login\\login.js",
-      "PackagePath": "staticwebassets\\login\\login.js"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\background-gradient-lights.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\background-gradient-lights.jpg"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.css",
-      "PackagePath": "staticwebassets\\profile-page\\bracketgenerator\\profile.css"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\background-gradient-lights2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\background-gradient-lights2.jpg"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.html",
-      "PackagePath": "staticwebassets\\profile-page\\bracketgenerator\\profile.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\backgroung8.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\backgroung8.jpg"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\profile-page\\bracketgenerator\\profile.js",
-      "PackagePath": "staticwebassets\\profile-page\\bracketgenerator\\profile.js"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\darla-nova-foto.jpeg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\darla-nova-foto.jpeg"
     },
     {
-      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\testToken.html",
-      "PackagePath": "staticwebassets\\testToken.html"
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\darla.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\darla.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\domingoanoite.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\domingoanoite.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\fundo.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\fundo.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\RE1.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\RE1.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\RE2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\RE2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\RE3.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\RE3.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car1.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car1.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car3.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car3.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car4.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car4.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car5.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car5.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\car6.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\car6.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\group2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\group2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\prog1.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\prog1.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\server-photo.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\server-photo.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\work-group.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\work-group.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\imagens-galeria\\work-group2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\imagens-galeria\\work-group2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\initBackground1.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\initBackground1.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\initBackground2.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\initBackground2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\luidiprovisorio.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\luidiprovisorio.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\ryanprovisorio.jpg",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\ryanprovisorio.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\Imagens\\ultrassonic-sensor-image.png",
+      "PackagePath": "staticwebassets\\--HomePage--\\Imagens\\ultrassonic-sensor-image.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\QUACK-SOUND.mp3",
+      "PackagePath": "staticwebassets\\--HomePage--\\QUACK-SOUND.mp3"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\galeria.css",
+      "PackagePath": "staticwebassets\\--HomePage--\\galeria.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\galeria.js",
+      "PackagePath": "staticwebassets\\--HomePage--\\galeria.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\index.html",
+      "PackagePath": "staticwebassets\\--HomePage--\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\loggedCheck.js",
+      "PackagePath": "staticwebassets\\--HomePage--\\loggedCheck.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\rodape.css",
+      "PackagePath": "staticwebassets\\--HomePage--\\rodape.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\--HomePage--\\style.css",
+      "PackagePath": "staticwebassets\\--HomePage--\\style.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\BracketsPage\\index.html",
+      "PackagePath": "staticwebassets\\BracketsPage\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\BracketsPage\\mobileAdvisor.html",
+      "PackagePath": "staticwebassets\\BracketsPage\\mobileAdvisor.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\BracketsPage\\script.js",
+      "PackagePath": "staticwebassets\\BracketsPage\\script.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\BracketsPage\\style.css",
+      "PackagePath": "staticwebassets\\BracketsPage\\style.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ErrorPages\\404.css",
+      "PackagePath": "staticwebassets\\ErrorPages\\404.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ErrorPages\\Error404.html",
+      "PackagePath": "staticwebassets\\ErrorPages\\Error404.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ErrorPages\\confused-duck-404.jpg",
+      "PackagePath": "staticwebassets\\ErrorPages\\confused-duck-404.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ErrorPages\\confused-duck-cut-404.jpg",
+      "PackagePath": "staticwebassets\\ErrorPages\\confused-duck-cut-404.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login-smartphone\\login-small.css",
+      "PackagePath": "staticwebassets\\LoginPage--\\login-smartphone\\login-small.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login-smartphone\\login-small.html",
+      "PackagePath": "staticwebassets\\LoginPage--\\login-smartphone\\login-small.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login-smartphone\\login-small.js",
+      "PackagePath": "staticwebassets\\LoginPage--\\login-smartphone\\login-small.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login.css",
+      "PackagePath": "staticwebassets\\LoginPage--\\login.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login.html",
+      "PackagePath": "staticwebassets\\LoginPage--\\login.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\LoginPage--\\login.js",
+      "PackagePath": "staticwebassets\\LoginPage--\\login.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\downloadFiles\\CryptoR.Optimus.exe",
+      "PackagePath": "staticwebassets\\ProjectPage\\downloadFiles\\CryptoR.Optimus.exe"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\downloadFiles\\churrasqueiraDoRyan.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\downloadFiles\\churrasqueiraDoRyan.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\BackgroundTest.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\BackgroundTest.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\BackgroundTest2.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\BackgroundTest2.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\BigLogoPurple.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\BigLogoPurple.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\BigLogoSemFundo.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\BigLogoSemFundo.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\Blue Retro 8bit Video Game Phone Wallpapeasar.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\Blue Retro 8bit Video Game Phone Wallpapeasar.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\CryptoR - Logo - 2.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\CryptoR - Logo - 2.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\CryptoR-Logo.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\CryptoR-Logo.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\backArrow.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\backArrow.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\background-gradient-lights.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\background-gradient-lights.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\background-gradient-lights2.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\background-gradient-lights2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\backgroung8.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\backgroung8.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\churrasqueiranayr.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\churrasqueiranayr.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\crip.jpg",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\crip.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\setal.png",
+      "PackagePath": "staticwebassets\\ProjectPage\\imagens\\setal.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\projetos.css",
+      "PackagePath": "staticwebassets\\ProjectPage\\projetos.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\projetos.html",
+      "PackagePath": "staticwebassets\\ProjectPage\\projetos.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\projetos.js",
+      "PackagePath": "staticwebassets\\ProjectPage\\projetos.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\2FxK.gif",
+      "PackagePath": "staticwebassets\\Study00\\2FxK.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\Sem título.png",
+      "PackagePath": "staticwebassets\\Study00\\Sem título.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\audio.css",
+      "PackagePath": "staticwebassets\\Study00\\audio\\audio.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\audio.html",
+      "PackagePath": "staticwebassets\\Study00\\audio\\audio.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\audio.js",
+      "PackagePath": "staticwebassets\\Study00\\audio\\audio.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\videoaula\\videoaula.html",
+      "PackagePath": "staticwebassets\\Study00\\audio\\videoaula\\videoaula.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\videoaula\\videoaula2.css",
+      "PackagePath": "staticwebassets\\Study00\\audio\\videoaula\\videoaula2.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\audio\\videoaula\\videoaula3.js",
+      "PackagePath": "staticwebassets\\Study00\\audio\\videoaula\\videoaula3.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\212876.gif",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\212876.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\75b13922dda57930d50d400abc077336.gif",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\75b13922dda57930d50d400abc077336.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\index.html",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\script.js",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\script.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\style.css",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\style.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\trem.gif",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\trem.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\calculadora\\wp9657802.gif",
+      "PackagePath": "staticwebassets\\Study00\\calculadora\\wp9657802.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\485e83ad5709e90ba5a0cffccb717e08.gif",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\485e83ad5709e90ba5a0cffccb717e08.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\Sem título.png",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\Sem título.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\ca (1).png",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\ca (1).png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\f2277813c273d9e.png",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\f2277813c273d9e.png"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\inicial.css",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\inicial.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\inicio.html",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\inicio.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\inicioscript.js",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\inicioscript.js"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\Study00\\inicio\\wp9657802.gif",
+      "PackagePath": "staticwebassets\\Study00\\inicio\\wp9657802.gif"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\duckProfilePhoto.jpg",
+      "PackagePath": "staticwebassets\\UserPage\\duckProfilePhoto.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\profileDash.css",
+      "PackagePath": "staticwebassets\\UserPage\\profileDash.css"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\profileDash.html",
+      "PackagePath": "staticwebassets\\UserPage\\profileDash.html"
+    },
+    {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\profileData.js",
+      "PackagePath": "staticwebassets\\UserPage\\profileData.js"
     },
     {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.QuackAPI1.Microsoft.AspNetCore.StaticWebAssets.props",

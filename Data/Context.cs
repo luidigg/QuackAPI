@@ -20,7 +20,7 @@ namespace Quack.Controllers
         {
             if (!DBbuilder.IsConfigured)
             {
-                DBbuilder.UseMySQL("server=192.168.0.194;user=janela88;password=teste;database=quackdb;");
+                DBbuilder.UseMySQL("server=192.168.0.196;user=janela88;password=teste;database=quackdb;");
             }
         }
 

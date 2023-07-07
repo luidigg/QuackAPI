@@ -1,0 +1,164 @@
+/* Galeria */
+
+.gallery {
+  position: relative;
+  top: 50%;
+  width: 100%;
+  height: 480px;
+  max-height: 480px;
+  overflow: hidden;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  padding: 10px;
+}
+
+.gallery__stream {
+  top: 50%;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery__item {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  transition: 1s all ease;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  border-radius: 5px;
+}
+
+/*/////////////////////////////////SEÇÃO GALERIA START//////////////////////////////////////*/
+
+.galeria {
+  text-align: center;
+  height: fit-content;
+  background-image: url(Imagens/BackgroundTest.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-bottom: 170px;
+}
+
+.galeria h2 {
+  font-size: 76px;
+  font-weight: bold;
+  margin: 0;
+  color: #fff;
+  padding-top: 150px;
+}
+
+.galeria p {
+  font-size: 18px;
+  padding-bottom: 30px;
+}
+
+/*/////////////////////////////////SEÇÃO GALERIA END//////////////////////////////////////*/
+
+
+/* Itens */
+
+.gallery__item:nth-child(1) {
+  left: 0;
+  z-index: 1;
+  transform: translateX(-100%) scale(.8);
+}
+
+.gallery__item:nth-child(2) {
+  left: 0;
+  z-index: 2;
+  transform: translateX(-50%) scale(.8);
+}
+
+.gallery__item:nth-child(3) {
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%) scale(1);
+}
+
+.gallery__item:nth-child(4) {
+  left: 100%;
+  z-index: 2;
+  transform: translateX(-50%) scale(.8);
+}
+
+.gallery__item:nth-child(n+5) {
+  left: 100%;
+  z-index: 1;
+  transform: scale(.8);
+}
+
+
+
+/* Backgrounds */
+.bg-1 {
+  background-image: url(Imagens/imagens-galeria/car2.jpg);
+}
+
+.bg-2 {
+  background-image: url(Imagens/imagens-galeria/car6.jpg);
+}
+
+.bg-3 {
+  background-image: url(Imagens/imagens-galeria/car1.jpg);
+}
+
+.bg-4 {
+  background-image: url(Imagens/imagens-galeria/prog1.jpg);
+}
+
+.bg-5 {
+  background-image: url(Imagens/imagens-galeria/server-photo.jpg);
+}
+
+.bg-6 {
+  background-image: url(Imagens/imagens-galeria/car5.jpg);
+}
+
+.bg-7 {
+  background-image: url(Imagens/imagens-galeria/work-group2.jpg);
+}
+
+/* Controles */
+
+.gallery__prev,
+.gallery__next {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 50%;
+  height: 100%;
+  transform: translateX(-50%) translateY(-50%) scale(.8);
+  cursor: pointer;
+}
+
+.gallery__prev {
+  left: 0;
+}
+
+.gallery__next {
+  left: 100%;
+}
+
+/* Sombras */
+
+.gallery:before,
+.gallery:after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20%;
+  height: 100%;
+  z-index: 3;
+}
+
+.gallery:before {
+  left: 0;
+  /*background: linear-gradient(to right, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);*/
+}
+
+.gallery:after {
+  right: 0;
+  /*background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);*/
+}

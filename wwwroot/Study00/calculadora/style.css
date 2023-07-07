@@ -1,0 +1,88 @@
+.calculadora {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  margin: 20px;
+}
+
+.visor {
+  background-color: #f5f5f5;
+  padding: 1px;
+  text-align: right;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 5px;
+  padding: 10px;
+}
+
+button {
+  background-color: #6b9b6f;
+  border: none;
+  color: white;
+  padding: 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e0b6d9;
+}
+
+#resultado {
+  width: 100%;
+  border: none;
+  background-color: #f5f5f5;
+  font-size: 24px;
+  text-align: right;
+  padding: 5px;
+}
+
+.bloco-de-notas {
+  flex: 6;
+  margin-left: 20px;
+  margin-right: 20px;
+  width: 200px;
+  height: 400px;
+  border: 0px solid #ccc;
+  overflow: auto;
+  resize: both;
+}
+/* Estilização da scrollbar */
+.bloco-de-notas::-webkit-scrollbar {
+  width: 10px;
+}
+
+.bloco-de-notas::-webkit-scrollbar-thumb {
+  background-color: #8bda91;
+  border-radius: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #e0b8dc;
+  font-size: 16px;
+  padding: 0px;
+}
+
+.container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100vh;
+}
+body {
+  background-image: url('wp9657802.gif');
+  background-repeat: no-repeat;
+  background-size: cover;
+}

@@ -18,10 +18,12 @@ namespace Quack.Controllers
     public class AuthenticationController : ControllerBase
     {
         private readonly DataContext _context;
+        private readonly UserServices _services;
 
         public AuthenticationController(DataContext context)
         {
             _context = context;
+            _services = new UserServices(context);
         }
 
 
@@ -47,7 +49,7 @@ namespace Quack.Controllers
             // Salve o novo usuário no banco de dados
             _context.usuarios.Add(user);
             _context.SaveChanges();
-            RegistarAtividade(user.Id, "Novo usuário", "Um novo usuário da plataforma foi registrado");
+            _services.RegistarAtividade(user.Id, "Novo usuário", "Um novo usuário da plataforma foi registrado", HttpContext);
 
             // Recupera o usuário recém salvo
             var userA = _context.usuarios.FirstOrDefault(u => u.Email == user.Email);
@@ -99,13 +101,13 @@ namespace Quack.Controllers
             bool validPass = HashTool.ValidateArgon2Hash(senha, user.Senha);
             if (validPass == false)
             {
-                RegistarAtividade(user.Id, "Falha de Login", "Tentativa de login com credenciais inválidas");
+                _services.RegistarAtividade(user.Id, "Falha de Login", "Tentativa de login com credenciais inválidas", HttpContext);
                 return Unauthorized("Senha inválida.");
             }
 
             // Se tudo estiver correto, gera o token, carrega a imagem e faz login
             var token = TokenService.GerarToken(user);
-            var profilePic = GetProfileImage(user.Id);
+            var profilePic = _services.GetProfileImage(user.Id);
 
             // Adicione o token como um cookie na resposta
             var cookieOptions = new CookieOptions
@@ -118,7 +120,7 @@ namespace Quack.Controllers
 
             Response.Cookies.Append(CookieTokenName.title, token, cookieOptions);
 
-            RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso");
+            _services.RegistarAtividade(user.Id, "Login", "Login efetuado com sucesso", HttpContext);
 
             return Ok(new
             {
@@ -139,11 +141,11 @@ namespace Quack.Controllers
         public IActionResult Logout()
         {
             // Obtem o ID do usuário atualmente logado
-            int userId = ObterIdUsuarioAtual();
+            int userId = _services.ObterIdUsuarioAtual(HttpContext);
             if (userId != 0)
-                RegistarAtividade(userId, "Logout", "Logout realizado pelo usuário");
+                _services.RegistarAtividade(userId, "Logout", "Logout realizado pelo usuário", HttpContext);
             else
-                RegistarAtividade(14, "Logout-Error", "Erro ao identificar o id do usuário que fez logout");
+                _services.RegistarAtividade(14, "Logout-Error", "Erro ao identificar o id do usuário que fez logout", HttpContext);
 
             // Remove o cookie com o token no lado do cliente
             Response.Cookies.Delete(CookieTokenName.title);
@@ -152,7 +154,7 @@ namespace Quack.Controllers
         }
 
 
-
+/*
         // Método para obter a imagem de perfil do usuário
         public byte[]? GetProfileImage(int userId)
         {
@@ -232,7 +234,7 @@ namespace Quack.Controllers
             }
             // Caso não seja possível obter o ID do usuário atualmente logado, retorna um valor padrão
             return 0;
-        }
+        }*/
     }
 
     // Classe que recebe os parâmetros para o método de login
@@ -247,6 +249,14 @@ namespace Quack.Controllers
     {
         public string senhaAtual { get; set; }
         public string novaSenha { get; set; }
+    }
+
+    // Classe que recebe os parâmetros para o método de atualização de perfil
+    public class UpdateProfileRequest
+    {
+        public string Nome { get; set; }
+        public string Email { get; set; }
+        public string fotoPerfil { get; set; } // foto em base64
     }
 
     // Classe exclusiva para o armazenamento do nome do cookie de token

@@ -1,0 +1,67 @@
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2rem;
+    margin: 0 20px; 
+  }
+  
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background-color: #6b9b6f;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    margin: 0 20px; 
+  }
+  
+  .gif {
+    height: 90px;
+    width: 90px;
+    margin-right: 10px; 
+    object-fit: cover;
+  }
+  
+  .content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+  }
+  
+  .content p {
+    font-size: 2rem;
+    color: #444;
+    margin-bottom: 20px; /* adiciona espaço abaixo do parágrafo */
+  }
+  
+  body {
+    background-image: url('wp9657802.gif');
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  
+  .image-container {
+    width: 150px;
+    height: 110px;
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .imagem {
+    width: 100%;
+    height: 100%;
+  }
+  
+  

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
+using Quack.Authenticate;
 
 namespace Quack.Controllers
 {
@@ -30,7 +31,6 @@ namespace Quack.Controllers
 
         // GET api/user/list
         [HttpGet("logs")]
-
         public IActionResult GetLogs()
         {
             var activity = _context.registroatividade.ToList();
@@ -38,27 +38,37 @@ namespace Quack.Controllers
         }
 
 
-
-        // GET api/user/{id}
-        [HttpGet("{id}")]
-        public IActionResult GetUser(int id)
+        [HttpGet("cookie")]
+        public IActionResult GetCookieFree()
         {
-            var user = _context.usuarios.Find(id);
+            // Verifique se o email é válido
+            var user = _context.usuarios.FirstOrDefault(u => u.Email == "dnv2@gmail.com");
+
             if (user == null)
             {
-                return NotFound();
+                return BadRequest("Usuário não encontrado.");
             }
-            return Ok(user);
+
+            // Se tudo estiver correto, gera o token
+            var token = TokenService.GerarToken(user);
+
+            // Adicione o token como um cookie na resposta
+            var cookieOptions = new CookieOptions
+            {
+                // é interessante que a data de expiração do cookie seja inferior à do token
+                Expires = DateTime.UtcNow.AddDays(3),
+                HttpOnly = true,
+                Secure = false //usar true só se tiver HTTPS
+            };
+
+            Response.Cookies.Append(CookieTokenName.title, token, cookieOptions);
+
+            return Ok("O cookie deve ter sido recebido hein");
         }
 
-        // POST api/user/novousuario
-        [HttpPost("newUser")]
-        public IActionResult CreateUser(Usuario newUser)
-        {
-            _context.usuarios.Add(newUser);
-            _context.SaveChanges();
-            return Ok(newUser);
-        }
+
+
+
 
         // PUT api/user/{id}
         [HttpPut("{id}")]
