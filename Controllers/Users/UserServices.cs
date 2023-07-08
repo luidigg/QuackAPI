@@ -23,48 +23,6 @@ namespace Quack.Controllers
             _context = context;
         }
 
-        // Método para compactar uma imagem
-        public byte[] CompressImage(byte[] imageData)
-        {
-            using (var imageStream = new MemoryStream(imageData))
-            {
-                // Carrega a imagem original em um objeto Image
-                var originalImage = Image.FromStream(imageStream);
-
-                // Cria um objeto EncoderParameters para definir a qualidade de compactação
-                var encoderParams = new EncoderParameters(1);
-                encoderParams.Param[0] = new EncoderParameter(Encoder.Quality, 90L); // Defina a qualidade desejada (0-100)
-
-                // Obtem o codec JPEG
-                var jpegCodec = GetEncoderInfo(ImageFormat.Jpeg);
-
-                // Cria um novo MemoryStream para salvar a imagem compactada
-                using (var compressedStream = new MemoryStream())
-                {
-                    // Salva a imagem compactada no MemoryStream usando o codec JPEG e as configurações definidas
-                    originalImage.Save(compressedStream, jpegCodec, encoderParams);
-
-                    // Retorna o array de bytes da imagem compactada
-                    return compressedStream.ToArray();
-                }
-            }
-        }
-
-        // Método auxiliar para obter informações do codec de um formato de imagem específico
-        public ImageCodecInfo GetEncoderInfo(ImageFormat format)
-        {
-            var codecs = ImageCodecInfo.GetImageEncoders();
-            foreach (var codec in codecs)
-            {
-                if (codec.FormatID == format.Guid)
-                {
-                    return codec;
-                }
-            }
-            return null;
-        }
-
-
         // Método para obter a imagem de perfil do usuário
         public string? GetProfileImage(int userId)
         {
@@ -136,10 +94,6 @@ namespace Quack.Controllers
         }
 
 
-
-
     }
-
-
 
 }

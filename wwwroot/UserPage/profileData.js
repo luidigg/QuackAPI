@@ -41,6 +41,34 @@ function closePopupPass() {
     document.getElementById('new-password').value = '';
 }
 
+// POPUPPHOTO
+function confirmRemovePhoto() {
+    removePhoto(); // Chama a função para remover a foto de perfil
+    closePopupPhoto(); // Fecha o popup após a confirmação
+}
+
+function openPopupPhoto() {
+    var popup = document.getElementById('popupPhoto');
+    popup.style.display = 'block';
+}
+
+function closePopupPhoto() {
+    var popup = document.getElementById('popupPhoto');
+    popup.style.display = 'none';
+}
+
+//DELETE USER POPUP
+function closeDeleteUserPopup() {
+    var deletePopup = document.getElementById('deleteuserPopup');
+    deletePopup.style.display = 'none';
+}
+
+function openDeleteUserPopup() {
+    var deletePopup = document.getElementById('deleteuserPopup');
+    deletePopup.style.display = 'block';
+}
+
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // Função auxiliar para converter ArrayBuffer para string base64
@@ -92,7 +120,7 @@ function blobToImageUrl(blob) {
 // Verificar se o usuário está autenticado ao carregar a página
 window.addEventListener('DOMContentLoaded', function () {
     // Fazer a requisição ao servidor para verificar a autenticação do usuário
-    fetch('http://localhost:5185/api/users/get-user', {
+    fetch('/api/users/get-user', {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json'
@@ -119,7 +147,7 @@ window.addEventListener('DOMContentLoaded', function () {
             document.getElementById('useremail').textContent = responseData.email;
 
             // Verificar se há uma imagem de perfil
-            if (responseData.fotoPerfil) {
+            if (responseData.fotoPerfil != null) {
                 // Converter a string base64 da imagem para um objeto Blob
                 var contentType = 'image/jpeg'; // Defina o tipo de conteúdo correto
                 var blob = base64ToBlob(responseData.fotoPerfil, contentType);
@@ -132,15 +160,10 @@ window.addEventListener('DOMContentLoaded', function () {
                 profileImage.src = imageUrl;
             }
 
-            else {
-                var profileImage = document.getElementById('profile-image');
-                profileImage.src = 'duckProfilePhoto.jpg';
-            }
-
         })
         .catch(error => {
             // O usuário não está autenticado, redirecionar para outra página
-            //window.location.href = '../ErrorPages/Error404.html';
+            window.location.href = '../ErrorPages/Error404.html';
             console.error('Erro:', error);
         });
 });
@@ -156,15 +179,22 @@ function updateInformation() {
 
     // Verificar se os campos obrigatórios estão preenchidos
     if (!newName || !newEmail) {
-        alert('Se você deseja atualizar os dados do perfil, preencha ao campos do formulário. Se deseja remover sua foto, deixe o campo vazio.');
+        alert('Se você deseja atualizar os dados do perfil, preencha ao campos do formulário. Se deseja manter sua foto de perfil atual, deixe o campo vazio.');
         return;
     }
 
     // Verificar o tamanho do arquivo
-    if (newPhoto && newPhoto.size > 2 * 1024 * 1024) {
-        alert('O tamanho da foto excede o limite máximo de 2MB. Por favor, escolha um arquivo menor.');
+    if (newPhoto && newPhoto.size > 4 * 1024 * 1024) {
+        alert('O tamanho da foto excede o limite máximo de 4MB. Por favor, escolha um arquivo menor.');
         return;
     }
+
+    // Montando o objeto com os dados a serem enviados
+    var data = {
+        nome: newName,
+        email: newEmail,
+        fotoPerfil: ""
+    };
 
     // Ler o arquivo como FileReader
     if (newPhoto) {
@@ -172,51 +202,118 @@ function updateInformation() {
         reader.onload = function (event) {
             // Converter a foto em base64 de texto cru
             var base64Photo = event.target.result.split(',')[1];
+            data.fotoPerfil = base64Photo;
 
-            // Montando o objeto com os dados a serem enviados
-            var data = {
-                nome: newName,
-                email: newEmail,
-                fotoPerfil: base64Photo
-            };
-
-            console.log(data);
-
-            // Fazendo a requisição ao servidor
-            fetch('http://localhost:5185/api/users/profile-update', {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(data)
-            })
-                .then(response => {
-                    if (response.ok) {
-                        // Resposta de sucesso (código de status 2xx)
-                        closePopupInfo(); // Fechando o popup após o envio bem-sucedido
-                        //return response.json(); // Faz o parsing da resposta como JSON
-                    } else if (response.status === 401) {
-                        // Resposta de Unauthorized (401)
-                        throw new Error("Usuário não autenticado.");
-                    } else {
-                        // Outros códigos de status
-                        throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
-                    }
-                })
-                .then(responseData => {
-                    // Aqui você pode tratar a resposta do servidor, se necessário
-                    location.reload();
-                    console.log('Resposta do servidor:', responseData);
-                })
-                .catch(error => {
-                    // Caso ocorra algum erro durante a requisição
-                    console.error('Erro:', error);
-                });
+            sendRequest(data);
         };
 
         // Ler o arquivo como uma URL de dados (data URL)
         reader.readAsDataURL(newPhoto);
+    } else {
+        sendRequest(data);
     }
+}
+
+
+
+
+// Função para enviar a requisição ao servidor
+function sendRequest(data) {
+    console.log(data);
+
+    // Fazendo a requisição ao servidor
+    fetch('/api/users/profile-update', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+        .then(response => {
+            if (response.ok) {
+                // Resposta de sucesso (código de status 2xx)
+                closePopupInfo(); // Fechando o popup após o envio bem-sucedido
+                //return response.json(); // Faz o parsing da resposta como JSON
+            } else if (response.status === 401) {
+                // Resposta de Unauthorized (401)
+                throw new Error("Usuário não autenticado.");
+            } else {
+                // Outros códigos de status
+                throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
+            }
+        })
+        .then(responseData => {
+            // Aqui você pode tratar a resposta do servidor, se necessário
+            location.reload();
+            console.log('Resposta do servidor:', responseData);
+        })
+        .catch(error => {
+            // Caso ocorra algum erro durante a requisição
+            console.error('Erro:', error);
+        });
+}
+
+
+
+
+
+// Função para remover a foto de perfil
+function removePhoto() {
+    // Fazendo a requisição ao servidor
+    fetch('/api/users/delete-userphoto', {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+        .then(response => {
+            if (response.ok) {
+                // Resposta de sucesso (código de status 2xx)
+                closePopupInfo(); // Fechando o popup após a remoção bem-sucedida
+                //return response.json(); // Faz o parsing da resposta como JSON
+            } else if (response.status === 401) {
+                // Resposta de Unauthorized (401)
+                throw new Error("Usuário não autenticado.");
+            } else {
+                // Outros códigos de status
+                throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
+            }
+        })
+        .then(responseData => {
+            // Aqui você pode tratar a resposta do servidor, se necessário
+            location.reload();
+            console.log('Resposta do servidor:', responseData);
+        })
+        .catch(error => {
+            // Caso ocorra algum erro durante a requisição
+            console.error('Erro:', error);
+        });
+}
+
+
+// Função para confirmar a exclusão do usuário
+function confirmDeleteUser() {
+    // Enviar solicitação DELETE para o endpoint "delete-user"
+    fetch('/api/users/delete-user', {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            // Conta excluída com sucesso
+            localStorage.removeItem('welcomePopupDisplayed');
+            window.location.href='../--HomePage--/index.html'
+        } else {
+            // Lidar com erros de exclusão de conta
+            alert('Erro ao excluir conta: ' + response.statusText);
+        }
+    })
+    .catch(error => {
+        // Lidar com erros de rede
+        alert('Erro de rede ao excluir conta: ' + error.message);
+    });
 }
 
 
@@ -234,6 +331,12 @@ function updatePass() {
         return;
     }
 
+    // Verificar o tamanho da senha
+    if (newPassword.length < 5) {
+        alert('A nova senha deve conter no mínimo 5 caracteres');
+        return;
+    }
+
     // Montando o objeto com os dados a serem enviados
     var data = {
         senhaAtual: currentPassword,
@@ -241,7 +344,7 @@ function updatePass() {
     };
 
     // Fazendo a requisição ao servidor
-    fetch('http://localhost:5185/api/users/change-password', {
+    fetch('/api/users/change-password', {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
@@ -249,10 +352,11 @@ function updatePass() {
         body: JSON.stringify(data)
     })
         .then(response => {
+
             if (response.ok) {
                 // Resposta de sucesso (código de status 2xx)
                 console.log(response);
-                alert("Senha atualizada com sucesso.");
+                closePopupPass(); // Fechando o popup após o envio bem-sucedido
 
             } else if (response.status === 401) {
                 // Resposta de Unauthorized (401)
@@ -261,25 +365,51 @@ function updatePass() {
 
             } else {
                 // Outros códigos de status
-                throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
+                throw new Error("Ocorreu um erro na requisição. Status: " + response);
             }
         })
         .then(responseData => {
             // Aqui você pode tratar a resposta do servidor, se necessário
 
             console.log('Resposta do servidor:', responseData);
-            closePopupInfo(); // Fechando o popup após o envio bem-sucedido
         })
         .catch(error => {
             // Caso ocorra algum erro durante a requisição
             console.error('Erro:', error);
         });
 
-    closePopupPass();
+}
+
+
+function doLogout() {
+    // Enviar solicitação POST para o endpoint de logout
+    fetch('/api/account/logout', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => {
+        if (response.ok) {
+            // Logout realizado com sucesso
+            localStorage.removeItem('welcomePopupDisplayed');
+            window.location.href = '../--HomePage--/index.html';
+        } else {
+            // Lidar com erros de logout
+            alert('Erro ao fazer logout: ' + response.statusText);
+        }
+    })
+    .catch(error => {
+        // Lidar com erros de rede
+        alert('Erro de rede ao fazer logout: ' + error.message);
+    });
 }
 
 
 
+
+
+/*
 function saveTournamentName() {
     var nameInput = document.getElementById('tournament-name');
     var tournamentName = nameInput.value.trim();
@@ -326,7 +456,7 @@ function saveTournamentName() {
     };
 
     // Enviar os dados para o servidor
-    fetch('http://localhost:5185/api/tournaments/save', {
+    fetch('/api/tournaments/save', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -352,4 +482,4 @@ function saveTournamentName() {
             // Caso ocorra algum erro durante a requisição
             console.error('Erro:', error);
         });
-}
+}*/

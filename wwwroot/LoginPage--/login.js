@@ -179,9 +179,6 @@ signUpForm.addEventListener("submit", function (event) {
       
       console.log(data);
 
-      // Armazena os dados em localStorage
-      localStorage.setItem('userData', JSON.stringify(data));
-
       // Redirecionar para outra página após o registro bem-sucedido
       window.location.href = '../UserPage/profileDash.html';
 

@@ -34,20 +34,20 @@ namespace Quack.Controllers
                 .OnDelete(DeleteBehavior.Restrict);
 
 
-            /*
+            
             modelBuilder.Entity<RegistroAtividade>()
                 .HasOne(ra => ra.Usuario)
                 .WithMany(u => u.RegistroAtividades)
                 .HasForeignKey(ra => ra.UsuarioId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
+
 
             modelBuilder.Entity<Usuario>()
                 .HasMany(u => u.RegistroAtividades)
                 .WithOne(ra => ra.Usuario)
                 .HasForeignKey(ra => ra.UsuarioId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
                 
-            */
 
             base.OnModelCreating(modelBuilder);
         }

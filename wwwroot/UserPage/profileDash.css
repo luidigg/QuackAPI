@@ -1,5 +1,7 @@
 body {
-    background: linear-gradient(to right, #8A2BE2, #4169E1);
+    /*background: linear-gradient(to right, #8A2BE2, #4169E1);*/
+    background: linear-gradient(to right, #144c59, #153448);
+    /*background-image: url(https://images.pling.com/img/00/00/61/26/90/1564097/106be29d0cfe570fe293b0ab7fe868933d11d350e40f1584060c8cacd249a487611c.jpg);*/
     margin: 0;
     padding: 0;
 }
@@ -36,7 +38,7 @@ body {
 
 /* CLOCK */
 .box {
-    background: #7700ff34;
+    background: #7700ffac;
     border-radius: 5px;
     display: inline-block;
     margin-top: 80px;
@@ -195,8 +197,9 @@ body {
 /* CARD USUÁRIO  */
 .user-profile {
     min-height: 100vh;
-    /*background: linear-gradient(to right, #410a79, #6c118d);*/
-    background-image: url(https://4kwallpapers.com/images/wallpapers/macos-monterey-wwdc-21-stock-dark-mode-5k-1170x2532-5585.jpg);
+    background: linear-gradient(#450877, #20637e);
+    /*background-image: url(https://4kwallpapers.com/images/wallpapers/macos-monterey-wwdc-21-stock-dark-mode-5k-1170x2532-5585.jpg);*/
+    /*background-image: url(https://wallpaperaccess.com/full/1881494.jpg);*/
     background-size: cover;
     color: #fff;
     display: flex;
@@ -222,7 +225,7 @@ body {
 
 .card-block {
     padding: 1.25rem;
-    margin-top: 8%;
+    margin-top: 1%;
 }
 
 .user-info {
@@ -258,6 +261,39 @@ body {
     align-items: center;
 }
 
+.delete-account-button {
+    display: flex;
+    
+    align-items: center;
+    padding: 8px;
+    background-color: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+}
+
+.delete-account-button:hover {
+    background-color: #cc0000;
+}
+
+
+.delete {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+
+    padding-left: 3.3%;
+}
+
+.delete .col-sm-8 {
+    width: 50px;
+}
+
 /* CARD USUÁRIO  */
 
 
@@ -272,7 +308,8 @@ body {
     background-color: rgba(0, 0, 0, 0.5);
     z-index: 9999;
     backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px); /* Prefixo para navegadores WebKit */
+    -webkit-backdrop-filter: blur(5px);
+    /* Prefixo para navegadores WebKit */
 }
 
 .popup-content {
@@ -343,7 +380,7 @@ body {
     border-radius: 5px;
     font-size: 20px;
     cursor: pointer;
-    transition: background-color 0.4s ease;
+    transition: background-color 0.2s ease;
     width: 100%;
 }
 
@@ -361,10 +398,10 @@ body {
     font-size: 30px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     cursor: pointer;
-    transition: color 0.4s ease;
+    transition: color 0.2s ease;
 }
 
-.popup-content .close-button:hover{
+.popup-content .close-button:hover {
     color: rgb(255, 66, 66);
 }
 
@@ -375,7 +412,116 @@ body {
     border-radius: 5px;
     border: none;
     outline: none;
-    resize: vertical; /* Permite redimensionar verticalmente */
+    resize: vertical;
+    /* Permite redimensionar verticalmente */
+}
+
+.popup-content p {
+    color: #fff;
+}
+
+
+/* Estilos para popup de boas vindas */
+.popup-content-quack p {
+    color: #ffffff;
+    text-align: center;
+    font-size: medium;
+}
+
+.popup-content-quack h3 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 60px;
+}
+
+.popup-content-quack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #3e973e, #38917e);
+    width: 500px;
+    height: 350px;
+    padding: 20px;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-content-quack .close-button {
+    position: absolute;
+    top: 2px;
+    right: 10px;
+    margin-right: 10px;
+    color: #000000;
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.popup-content-quack .close-button:hover {
+    color: rgb(255, 66, 66);
+}
+
+
+
+/* Estilos para o popup de delete de conta */
+.popup-content-delete button {
+    display: inline-block;
+    padding: 10px;
+
+    background-color: #ff0000;
+    color: #000000;
+    border: solid;
+    border-width: 3px;
+    border-color: #000;
+    border-radius: 5px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+    width: 100%;
+}
+
+.popup-content-delete button:hover {
+    background-color: #000000;
+    color: #ff0000;
+}
+
+.popup-content-delete .close-button {
+    position: absolute;
+    top: 2px;
+    right: 10px;
+    margin-right: 10px;
+    color: #000000;
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.popup-content-delete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #ff0000;
+    width: 500px;
+    height: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-content-delete h2 {
+    color: #000000;
+    margin-bottom: 20px;
 }
 
 
@@ -392,6 +538,10 @@ body {
     .card-1 {
         margin-bottom: 0;
         margin-left: 0;
+    }
+
+    .delete {
+        padding-left: 4.5%;
     }
 
     .user-profile {
@@ -432,6 +582,14 @@ body {
 
     .popup-content button {
         font-size: 16px;
+    }
+
+    .popup-content-quack {
+        width: 90%;
+        height: 80%;
+        max-width: 350px;
+        max-height: 400px;
+
     }
 
     .col-sm-8 {

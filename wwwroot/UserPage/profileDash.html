@@ -10,6 +10,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
 
+        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+    <link rel="icon" type="image/png" href="../--HomePage--/Imagens/IconPurple.png">
+
     <link href="profileDash.css" rel="stylesheet">
 </head>
 
@@ -18,9 +22,27 @@
     <div class="user-card-full">
         <div class="user-profile col-sm-4">
             <div class="card-block">
+
                 <div class="m-b-25">
+
+                    <div class="delete text-center">
+                        <div class="col-sm-8">
+                            <button class="delete-account-button" onclick="openDeleteUserPopup()">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+
+                        <div class="col-sm-8">
+                            <button class="delete-account-button" onclick="doLogout()">
+                                <i class="material-icons">logout</i>
+                            </button>
+                        </div>
+                    </div>
+
+
+
                     <img src="https://static.vecteezy.com/system/resources/previews/009/734/569/original/default-avatar-profile-icon-social-media-user-photo-vector.jpg"
-                        class="img-radius" alt="User-Profile-Image" id="profile-image">
+                        class="img-radius" alt="User-Profile-Image" id="profile-image" onclick="openPopupPhoto()">
                 </div>
 
                 <h1 class="f-w-600" id="usernameBig">Null</h1>
@@ -57,9 +79,9 @@
                             <div class="col-sm-4 f-w-600 field"">Senha</div>
                             <div class=" col-sm-8">
                                 <span class="editable-field text-muted" contenteditable="false"
-                                    onkeydown="limitCharacters(event, 23)">🦆🦆🦆🦆🦆🦆🦆</span>
-                                    <!--Caracteres de senha padrão: •••••••••••••••••••••••• -->
-                            </div>
+                                    onkeydown="limitCharacters(event, 23)">🦆🦆🦆🦆🦆🦆</span>
+                                <!--Caracteres de senha padrão: •••••••••••••••••••••••• -->
+                                <!--Caracteres de senha pato: •🦆🦆🦆🦆🦆🦆🦆 -->
                         </div>
                     </li>
                 </ul>
@@ -139,6 +161,33 @@
             </div>
         </div>
 
+        <div id="popupPhoto" class="popup">
+            <div class="popup-content">
+                <span class="close-button" onclick="closePopupPhoto()">&times;</span>
+                <h2>Remoção de foto de perfil</h2>
+                <p>Tem certeza de que deseja remover a foto de perfil?</p>
+                <button onclick="confirmRemovePhoto()">Confirmar</button>
+            </div>
+        </div>
+
+        <div id="welcomePopup" class="popup">
+            <div class="popup-content-quack">
+                <span class="close-button" onclick="closeWelcomePopup()">&times;</span>
+                <h3>Quack!</h3>
+                <p>Bem vindo ao time dos patinhos!</p>
+                <p>Essa é a sua página de perfil, aqui você pode atualizar seus dados, gerar chaves para seus torneios e
+                    gerenciá-las aqui mesmo! Aproveite todas as funcionalidades do nosso site. </p>
+            </div>
+        </div>
+
+        <div id="deleteuserPopup" class="popup">
+            <div class="popup-content-delete">
+                <span class="close-button" onclick="closeDeleteUserPopup()">&times;</span>
+                <h2>Apagar conta</h2>
+                <p>Tem certeza de que deseja apagar sua conta e todos os dados associados a ela?</p>
+                <button onclick="confirmDeleteUser()">Excluir perfil</button>
+            </div>
+        </div>
 
 
     </div>
@@ -181,19 +230,34 @@
         updateTime();
     </script>
 
-    <!-- Script de limitação de caracteres nos campos-->
+    <!-- Script de exibição do popup de boas-vindas-->
     <script>
-        function limitCharacters(event, maxLength) {
-            if (event.target.textContent.length > maxLength && event.key !== 'Backspace') {
-                event.preventDefault();
+        // Função para verificar se o popup de boas-vindas já foi exibido
+        function checkWelcomePopup() {
+            console.log('checkWelcomePopup function called');
+            var hasDisplayed = localStorage.getItem('welcomePopupDisplayed');
+            console.log('welcomePopupDisplayed:', hasDisplayed);
+            if (!hasDisplayed) {
+                openWelcomePopup();
+                localStorage.setItem('welcomePopupDisplayed', true);
             }
         }
 
-        function limitCharacters2(element, maxLength) {
-            if (element.textContent.length > maxLength) {
-                element.textContent = element.textContent.slice(0, maxLength);
-            }
+        // Função para abrir o popup de boas-vindas
+        function openWelcomePopup() {
+            var welcomePopup = document.getElementById('welcomePopup');
+            console.log('welcomePopup element:', welcomePopup);
+            welcomePopup.style.display = 'block';
         }
+
+        // Função para fechar o popup de boas-vindas
+        function closeWelcomePopup() {
+            var welcomePopup = document.getElementById('welcomePopup');
+            welcomePopup.style.display = 'none';
+        }
+
+        // Chamar a função de verificação ao carregar a página
+        window.addEventListener('DOMContentLoaded', checkWelcomePopup);
     </script>
 
     <script src="profileData.js"></script>
