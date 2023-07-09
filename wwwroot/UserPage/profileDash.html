@@ -119,14 +119,6 @@
                     </div>
                 </div>
 
-                <!--<div class="card-1">
-                    <div class="card-img">
-                        <img src="https://api.time.com/wp-content/uploads/2020/02/GettyImages-968285254.jpg" />
-                    </div>
-                    <div class="card-title title-white">
-                        <p>Torneio 1</p>
-                    </div>
-                </div>-->
             </div>
         </div>
 
@@ -134,9 +126,9 @@
             <div class="popup-content">
                 <span class="close-button" onclick="closePopup()">&times;</span>
                 <h2>Vai jogar o quê?</h2>
-                <input type="text" id="tournament-name" placeholder="Nome do torneio" />
+                <input type="text" id="tournament-name" placeholder="Nome do torneio" oninput="limitTournamentNameLength()" />
                 <textarea rows="4" id="tournament-teams" placeholder="Equipes participantes (uma por linha)"></textarea>
-                <button onclick="saveTournamentName()">Criar</button>
+                <button onclick="createTournament()">Criar</button>
             </div>
         </div>
 
@@ -146,7 +138,13 @@
                 <h2>Editar perfil</h2>
                 <input type="name" id="new-name" placeholder="Novo Nome" />
                 <input type="email" id="new-email" placeholder="Novo Email" />
-                <input type="file" id="new-photo" accept="image/*" />
+                <div class="file-input-container">
+                    <label for="new-photo" class="file-input-label">
+                        <span class="material-icons" style="vertical-align: middle; margin-right: 5px; font-size: 20px;">camera_alt</span>
+                        Selecionar foto de perfil
+                    </label>
+                    <input type="file" id="new-photo" accept="image/*" />
+                </div>
                 <button onclick="updateInformation()">Salvar</button>
             </div>
         </div>
@@ -261,6 +259,7 @@
     </script>
 
     <script src="profileData.js"></script>
+    <script src="tournamentData.js"></script>
 
 </body>
 

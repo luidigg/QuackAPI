@@ -1,14 +1,7 @@
-using System;
-using System.Linq;
-using System.Collections.Generic;
 using Microsoft.AspNetCore.Authorization;
-using System.Drawing;
-using System.Drawing.Imaging;
 using Quack.Authenticate;
 using Microsoft.AspNetCore.Mvc;
 using Quack.Models;
-using System.Security.Claims;
-
 
 namespace Quack.Controllers
 {

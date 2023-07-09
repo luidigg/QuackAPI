@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using System.Collections.Generic;
 using Quack.Models;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +18,7 @@ namespace Quack.Controllers
         {
             if (!DBbuilder.IsConfigured)
             {
-                DBbuilder.UseMySQL("server=192.168.0.196;user=janela88;password=teste;database=quackdb;");
+                DBbuilder.UseMySQL("server=192.168.0.198;user=janela88;password=teste;database=quackdb;");
             }
         }
 
@@ -32,7 +30,6 @@ namespace Quack.Controllers
                 .WithOne(j => j.EquipeCasa)
                 .HasForeignKey(j => j.EquipeCasaId)
                 .OnDelete(DeleteBehavior.Restrict);
-
 
             
             modelBuilder.Entity<RegistroAtividade>()

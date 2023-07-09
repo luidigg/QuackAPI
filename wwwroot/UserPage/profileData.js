@@ -171,7 +171,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
 
 
-// Função para enviar os dados em JSON para o servidor
+// Função para atualizar os dados do usuário
 function updateInformation() {
     var newName = document.getElementById('new-name').value;
     var newEmail = document.getElementById('new-email').value;
@@ -179,7 +179,7 @@ function updateInformation() {
 
     // Verificar se os campos obrigatórios estão preenchidos
     if (!newName || !newEmail) {
-        alert('Se você deseja atualizar os dados do perfil, preencha ao campos do formulário. Se deseja manter sua foto de perfil atual, deixe o campo vazio.');
+        alert('Se você deseja atualizar os dados do perfil, preencha todos os campos do formulário. Se deseja manter sua foto de perfil atual, deixe o campo vazio.');
         return;
     }
 
@@ -213,46 +213,6 @@ function updateInformation() {
         sendRequest(data);
     }
 }
-
-
-
-
-// Função para enviar a requisição ao servidor
-function sendRequest(data) {
-    console.log(data);
-
-    // Fazendo a requisição ao servidor
-    fetch('/api/users/profile-update', {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
-    })
-        .then(response => {
-            if (response.ok) {
-                // Resposta de sucesso (código de status 2xx)
-                closePopupInfo(); // Fechando o popup após o envio bem-sucedido
-                //return response.json(); // Faz o parsing da resposta como JSON
-            } else if (response.status === 401) {
-                // Resposta de Unauthorized (401)
-                throw new Error("Usuário não autenticado.");
-            } else {
-                // Outros códigos de status
-                throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
-            }
-        })
-        .then(responseData => {
-            // Aqui você pode tratar a resposta do servidor, se necessário
-            location.reload();
-            console.log('Resposta do servidor:', responseData);
-        })
-        .catch(error => {
-            // Caso ocorra algum erro durante a requisição
-            console.error('Erro:', error);
-        });
-}
-
 
 
 
@@ -392,7 +352,6 @@ function doLogout() {
     .then(response => {
         if (response.ok) {
             // Logout realizado com sucesso
-            localStorage.removeItem('welcomePopupDisplayed');
             window.location.href = '../--HomePage--/index.html';
         } else {
             // Lidar com erros de logout
@@ -409,64 +368,26 @@ function doLogout() {
 
 
 
-/*
-function saveTournamentName() {
-    var nameInput = document.getElementById('tournament-name');
-    var tournamentName = nameInput.value.trim();
+// Função para enviar a requisição ao servidor
+function sendRequest(data) {
+    console.log(data);
 
-    // Verificar se o nome do torneio está vazio
-    if (tournamentName === '') {
-        alert('Por favor, insira um nome para o torneio.');
-        return;
-    }
-
-    var teamsInput = document.getElementById('tournament-teams');
-    var teams = teamsInput.value.trim().split('\n');
-
-    var numTeams = 0;
-    for (var i = 0; i < teams.length; i++) {
-        if (teams[i].trim() !== '') {
-            numTeams++;
-        }
-    }
-
-    // Verificar o número de equipes inseridas
-    if (numTeams > 32) {
-        alert('O número máximo de equipes é 32. Por favor, remova equipes extras.');
-        return;
-    }
-
-    if (numTeams < 2) {
-        alert('Adicione pelo menos duas equipes para gerar as chaves.');
-        return;
-    }
-
-    // Embaralhar a ordem das equipes aleatoriamente
-    for (var i = teams.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var temp = teams[i];
-        teams[i] = teams[j];
-        teams[j] = temp;
-    }
-
-    // Armazenar os dados no objeto a ser enviado ao servidor
-    var tournamentData = {
-        name: tournamentName,
-        teams: teams
-    };
-
-    // Enviar os dados para o servidor
-    fetch('/api/tournaments/save', {
-        method: 'POST',
+    // Fazendo a requisição ao servidor
+    fetch('/api/users/profile-update', {
+        method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify(tournamentData)
+        body: JSON.stringify(data)
     })
         .then(response => {
             if (response.ok) {
                 // Resposta de sucesso (código de status 2xx)
-                return response.json(); // Faz o parsing da resposta como JSON
+                closePopupInfo(); // Fechando o popup após o envio bem-sucedido
+                //return response.json(); // Faz o parsing da resposta como JSON
+            } else if (response.status === 401) {
+                // Resposta de Unauthorized (401)
+                throw new Error("Usuário não autenticado.");
             } else {
                 // Outros códigos de status
                 throw new Error("Ocorreu um erro na requisição. Status: " + response.status);
@@ -474,12 +395,11 @@ function saveTournamentName() {
         })
         .then(responseData => {
             // Aqui você pode tratar a resposta do servidor, se necessário
+            location.reload();
             console.log('Resposta do servidor:', responseData);
-            // Redirecionar para outra página
-            window.location.href = '../BracketsPage/index.html';
         })
         .catch(error => {
             // Caso ocorra algum erro durante a requisição
             console.error('Erro:', error);
         });
-}*/
+}

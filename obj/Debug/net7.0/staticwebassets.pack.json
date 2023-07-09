@@ -413,6 +413,10 @@
       "PackagePath": "staticwebassets\\UserPage\\profileData.js"
     },
     {
+      "Id": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\tournamentData.js",
+      "PackagePath": "staticwebassets\\UserPage\\tournamentData.js"
+    },
+    {
       "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.QuackAPI1.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },

@@ -211,13 +211,11 @@ namespace Quack.Controllers
                 _context.SaveChanges();
             }
 
-            _services.RegistarAtividade(0, "Conta Excluída", "Um usuário excluiu sua conta", HttpContext);
+            _context.usuarios.Remove(user);
+            _context.SaveChanges();
 
             // Remove o cookie com o token no lado do cliente
             Response.Cookies.Delete(CookieTokenName.title);
-
-            _context.usuarios.Remove(user);
-            _context.SaveChanges();
 
             return Ok("Usuário deletado com sucesso");
         }

@@ -34,6 +34,43 @@ body {
     border-radius: 5px;
 }
 
+
+
+
+
+.file-input-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.file-input-label {
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.file-input-label:hover {
+    background-color: #dcb5ff;
+}
+
+.file-input-text {
+    opacity: 0.7;
+}
+
+.file-input-label::before {
+
+    margin-right: 5px;
+}
+
+/* Ocultar o campo de arquivo nativo */
+input[type="file"] {
+    display: none;
+}
+
 /* INFORMACOES */
 
 /* CLOCK */
@@ -106,10 +143,7 @@ body {
 
 /* AREA DE TORNEIOS */
 .container-sup {
-    display: flex;
-    flex-direction: column;
     height: 100vh;
-    flex-wrap: wrap;
     width: 100%;
 }
 
@@ -144,7 +178,7 @@ body {
 }
 
 .card-1 {
-    margin: 0;
+    margin: 7px;
     margin-left: 5%;
     margin-bottom: 5px;
     width: 230px;
@@ -185,12 +219,23 @@ body {
     color: rgba(0, 0, 0, 0.889);
 }
 
+/* Card de tamanho de fonte no card de torneio gerado*/
+.card-title-text {
+    font-size: 34px;
+    margin-top: 20px;
+}
+
 @media all and (max-width: 500px) {
     .tour-cards {
         flex-direction: column;
         align-items: center;
+        margin-left: 0 !important;
+    }
+    .card-1 {
+        margin-bottom: 15px !important;
     }
 }
+
 
 /* AREA DE TORNEIOS  */
 
@@ -309,7 +354,6 @@ body {
     z-index: 9999;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    /* Prefixo para navegadores WebKit */
 }
 
 .popup-content {
@@ -610,5 +654,9 @@ body {
 
     .tournaments-area h1 span.desktop-only {
         display: none;
+    }
+
+    .tour-cards {
+        margin-left: 30px;
     }
 }

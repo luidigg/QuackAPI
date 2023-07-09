@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "21JVhikpaFuWyGPexpIvcPVIvXNgieIFzaQ02yA7FDQ=",
+  "Hash": "Tw1mUEUOGm2lJQW+q8ymYkb0sjhxia7Jgosin7xE9VA=",
   "Source": "QuackAPI1",
   "BasePath": "_content/QuackAPI1",
   "Mode": "Default",
@@ -1766,6 +1766,23 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\UserPage\\profileData.js"
+    },
+    {
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\UserPage\\tournamentData.js",
+      "SourceId": "QuackAPI1",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
+      "BasePath": "_content/QuackAPI1",
+      "RelativePath": "UserPage/tournamentData.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\UserPage\\tournamentData.js"
     }
   ]
 }
