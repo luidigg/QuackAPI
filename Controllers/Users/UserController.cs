@@ -1,14 +1,6 @@
-using System;
-using System.Linq;
-using System.Collections.Generic;
 using Microsoft.AspNetCore.Authorization;
-using System.Drawing;
-using System.Drawing.Imaging;
 using Quack.Authenticate;
 using Microsoft.AspNetCore.Mvc;
-using Quack.Models;
-using Quack.Controllers;
-using System.Security.Claims;
 
 
 namespace Quack.Controllers
@@ -202,6 +194,22 @@ namespace Quack.Controllers
             {
                 return BadRequest("Usuário não encontrado.");
             }
+
+            // Excluir as equipes associadas aos torneios do usuário
+            var torneiosDoUsuario = _context.torneios.Where(t => t.UsuarioId == userId);
+            var torneiosIds = torneiosDoUsuario.Select(t => t.Id).ToList();
+
+            foreach (var torneioId in torneiosIds)
+            {
+                var equipesDoTorneio = _context.equipes.Where(e => e.Chave.TorneioId == torneioId);
+                _context.equipes.RemoveRange(equipesDoTorneio);
+
+                var chavesDoTorneio = _context.chaves.Where(c => c.TorneioId == torneioId);
+                _context.chaves.RemoveRange(chavesDoTorneio);
+            }
+
+            // Excluir os torneios do usuário
+            _context.torneios.RemoveRange(torneiosDoUsuario);
 
             // Excluir os registros de atividade do usuário
             var registrosAtividade = _context.registroatividade.Where(r => r.UsuarioId == userId);

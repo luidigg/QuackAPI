@@ -19,105 +19,121 @@ function checkScreenSize() {
 window.addEventListener('load', checkScreenSize);
 window.addEventListener('resize', checkScreenSize);
 
+window.addEventListener('load', generateBrackets);
+
 
 ////////////////////////////////////////////////////////
 
+function generateBrackets() {
+  var knownBrackets = [2, 4, 8, 16, 32, 64]; // brackets with "perfect" proportions (full fields, no byes)
 
+  var savedTeams = localStorage.getItem('equipes'); // Retrieve the teams from local storage
+  var exampleTeams = JSON.parse(savedTeams); // Parse the JSON and get the teams
 
-$(document).on('ready', function () {
+  var bracketCount = 0;
 
-    var knownBrackets = [2, 4, 8, 16, 32, 64], // brackets with "perfect" proportions (full fields, no byes)
+  function getBracket() {
+    var base = exampleTeams.length;
 
-      exampleTeams = _.shuffle(["New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "New Jersey Devils", "New York Islanders", "New York Rangers", "Philadelphia Flyers", "Pittsburgh Penguins", "Boston Bruins", "Buffalo Sabres", "Montreal Canadiens", "Ottawa Senators", "Toronto Maple Leafs", "Carolina Hurricanes", "Florida Panthers", "Tampa Bay Lightning", "Washington Capitals", "Winnipeg Jets", "Chicago Blackhawks", "Columbus Blue Jackets", "Detroit Red Wings", "Nashville Predators", "St. Louis Blues", "Calgary Flames", "Colorado Avalanche", "Edmonton Oilers", "Minnesota Wild", "Vancouver Canucks", "Anaheim Ducks", "Dallas Stars", "Los Angeles Kings", "Phoenix Coyotes", "San Jose Sharks", "Montreal Wanderers", "Quebec Nordiques", "Hartford Whalers"]), // because a bracket needs some teams!
-      bracketCount = 0; console.log($(exampleTeams).length);
-
-    /*
-     * Build our bracket "model"
-     */
-    function getBracket(base) {
-
-      var closest = _.find(knownBrackets, function (k) { return k >= base; }),
-        byes = closest - base;
-
-      if (byes > 0) base = closest;
-
-      var brackets = [],
-        round = 1,
-        baseT = base / 2,
-        baseC = base / 2,
-        teamMark = 0,
-        nextInc = base / 2;
-
-      for (i = 1; i <= (base - 1); i++) {
-        var baseR = i / baseT,
-          isBye = false;
-
-        if (byes > 0 && (i % 2 != 0 || byes >= (baseT - i))) {
-          isBye = true;
-          byes--;
-        }
-
-        var last = _.map(_.filter(brackets, function (b) { return b.nextGame == i; }), function (b) { return { game: b.bracketNo, teams: b.teamnames }; });
-
-        brackets.push({
-          lastGames: round == 1 ? null : [last[0].game, last[1].game],
-          nextGame: nextInc + i > base - 1 ? null : nextInc + i,
-          teamnames: round == 1 ? [exampleTeams[teamMark], exampleTeams[teamMark + 1]] : [last[0].teams[_.random(1)], last[1].teams[_.random(1)]],
-          bracketNo: i,
-          roundNo: round,
-          bye: isBye
-        });
-        teamMark += 2;
-        if (i % 2 != 0) nextInc--;
-        while (baseR >= 1) {
-          round++;
-          baseC /= 2;
-          baseT = baseT + baseC;
-          baseR = i / baseT;
-        }
-      }
-
-      renderBrackets(brackets);
+    // Verificar se o número de equipes é ímpar e adicionar uma equipe bye
+    if (base % 2 !== 0) {
+      exampleTeams.push('%EQUIPE%');
+      base++;
     }
 
-    /*
-     * Inject our brackets
-     */
-    function renderBrackets(struct) {
-      var groupCount = _.uniq(_.map(struct, function (s) { return s.roundNo; })).length;
+    var brackets = [];
 
-      var group = $('<div class="group' + (groupCount + 1) + '" id="b' + bracketCount + '"></div>'),
-        grouped = _.groupBy(struct, function (s) { return s.roundNo; });
-      for (g = 1; g <= groupCount; g++) {
-        var round = $('<div class="r' + g + '"></div>');
-        _.each(grouped[g], function (gg) {
-          if (gg.bye)
-            round.append('<div></div>');
-          else
-            round.append('<div><div class="bracketbox"><span class="info1">' + gg.bracketNo + '</span><span class="info2">' + gg.bracketNo + '</span><span class="teama">' + gg.teamnames[0] + '</span><span class="teamb">' + gg.teamnames[1] + '</span></div></div>');
-        });
-        group.append(round);
-      }
-      group.append('<div class="r' + (groupCount + 1) + '"><div class="final"><div class="bracketbox"><span class="teamc">' + _.last(struct).teamnames[_.random(1)] + '</span></div></div></div>');
-      $('#brackets').append(group);
-
-      bracketCount++;
-      $('html,body').animate({
-        scrollTop: $("#b" + (bracketCount - 1)).offset().top
+    for (i = 1; i <= (base - 1); i++) {
+      brackets.push({
+        lastGames: null,
+        nextGame: null,
+        teamnames: [exampleTeams[i - 1], exampleTeams[i]],
+        bracketNo: i,
+        roundNo: 1,
+        bye: false
       });
+      i++;
     }
 
-    $('#add').on('click', function () {
-      var opts = parseInt(prompt('Bracket size (number of teams):', 32));
+    renderBrackets(brackets);
+  }
 
-      if (!_.isNaN(opts) && opts <= _.last(knownBrackets))
-        getBracket(opts);
-      else
-        alert('The bracket size you specified is not currently supported.');
-      $('#clear').off('click');
-      $('#clear').on('click', function () {
-        $('#brackets').html("");
+  function renderBrackets(struct) {
+    var groupCount = _.uniq(_.map(struct, function (s) { return s.roundNo; })).length;
+
+    var group = $('<div class="group' + (groupCount + 1) + '" id="b' + bracketCount + '"></div>'),
+      grouped = _.groupBy(struct, function (s) { return s.roundNo; });
+
+    for (var round = 1; round <= groupCount; round++) {
+      var roundDiv = $('<div class="r' + round + '"></div>');
+
+      var roundBrackets = grouped[round];
+      roundBrackets.forEach(function (bracket) {
+        if (bracket.bye) {
+          roundDiv.append('<div></div>');
+        } else {
+          roundDiv.append('<div><div class="bracketbox"><span class="info1">' + bracket.bracketNo + '</span><span class="info2">' + bracket.bracketNo + '</span><span class="teama">' + bracket.teamnames[0] + '</span><span class="teamb">' + bracket.teamnames[1] + '</span></div></div>');
+        }
       });
+
+      group.append(roundDiv);
+    }
+
+    $('#brackets').append(group);
+
+    bracketCount++;
+    $('html,body').animate({
+      scrollTop: $("#b" + (bracketCount - 1)).offset().top
     });
+  }
 
+
+
+  getBracket();
+
+  $('#clear').on('click', function () {
+    $('#brackets').html("");
   });
+};
+
+
+
+
+
+
+function printBrackets() {
+  var savedTeams = localStorage.getItem('equipes'); // Retrieve the teams from local storage
+  var exampleTeams = JSON.parse(savedTeams); // Parse the JSON and get the teams
+
+  var printableContent = '';
+  var teamCount = exampleTeams.length;
+
+  // Generate the printable content
+  for (var i = 0; i < teamCount; i += 2) {
+    var team1 = exampleTeams[i] || '';
+    var team2 = exampleTeams[i + 1] || '';
+
+    printableContent += '<div class="print-team">' + team1 + '</div>';
+    printableContent += '<div class="print-team">' + team2 + '</div>';
+    printableContent += '<div class="print-connector"></div>';
+  }
+
+  // Create a new window for printing
+  var printWindow = window.open('', '_blank');
+  printWindow.document.open();
+  printWindow.document.write('<html><head><title>Print Brackets</title><style>');
+  printWindow.document.write('@page { size: landscape; }'); // Set page orientation to landscape
+  printWindow.document.write('.print-title { text-align: center; font-size: 20px; margin-bottom: 20px; }');
+  printWindow.document.write('.print-info { text-align: center; font-size: 14px; margin-bottom: 10px; }');
+  printWindow.document.write('.print-team { margin-bottom: 3px; font-size: 17px; }');
+  printWindow.document.write('.print-connector { height: 25px; width: 0px; background-color: black; margin: 0 auto; position: relative; }');
+  printWindow.document.write('.print-connector:before { content: ""; display: block; height: 50%; width: 100%; position: absolute; top: 0; left: 0; background-color: black; }');
+  printWindow.document.write('</style></head><body>');
+  printWindow.document.write('<h2 class="print-title">TheQuackSquad🦆 - Chaves geradas em:  ' + new Date().toLocaleString() + '</h2>');
+  printWindow.document.write(printableContent);
+  printWindow.document.write('</body></html>');
+  printWindow.document.close();
+
+  // Trigger the print dialog
+  printWindow.print();
+}

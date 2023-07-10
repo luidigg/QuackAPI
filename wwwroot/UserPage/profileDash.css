@@ -568,6 +568,24 @@ input[type="file"] {
     margin-bottom: 20px;
 }
 
+/* DELETE TOURNAMENT */
+.delete-button {
+    color: rgb(0, 0, 0);
+    background-color: #c3713776;
+    border: none;
+    border-radius: 8px;
+    margin-top: 38%;
+    margin-left: 82%;
+}
+
+.delete-button:hover {
+    background-color: red;
+}
+
+.delete-button .material-icons {
+    margin-top: 4px;
+}
+
 
 
 /* MOBILE ITEMS */

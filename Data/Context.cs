@@ -24,27 +24,28 @@ namespace Quack.Controllers
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+
             // Configuração do relacionamento entre Equipe e Jogo
             modelBuilder.Entity<Equipe>()
                 .HasMany(e => e.JogosCasa)
                 .WithOne(j => j.EquipeCasa)
                 .HasForeignKey(j => j.EquipeCasaId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Cascade);
 
-            
+            // Configuração do relacionamento entre RegistroAtividade e Usuario
             modelBuilder.Entity<RegistroAtividade>()
                 .HasOne(ra => ra.Usuario)
                 .WithMany(u => u.RegistroAtividades)
                 .HasForeignKey(ra => ra.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-
+            // Configuração do relacionamento entre Usuario e RegistroAtividade
             modelBuilder.Entity<Usuario>()
                 .HasMany(u => u.RegistroAtividades)
                 .WithOne(ra => ra.Usuario)
                 .HasForeignKey(ra => ra.UsuarioId)
                 .OnDelete(DeleteBehavior.Cascade);
-                
+
 
             base.OnModelCreating(modelBuilder);
         }

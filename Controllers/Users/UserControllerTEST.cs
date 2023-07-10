@@ -66,6 +66,15 @@ namespace Quack.Controllers
             return Ok("O cookie deve ter sido recebido hein");
         }
 
+        // GET api/user/list
+        [HttpGet("tours")]
+        [Authorize]
+        public IActionResult GetTour()
+        {
+            var tour = _context.torneios.ToList();
+            return Ok(tour);
+        }
+
 
 
 
