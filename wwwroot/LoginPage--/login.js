@@ -141,8 +141,8 @@ signUpForm.addEventListener("submit", function (event) {
 
   showLoadingIcon("btnCreate", "loadCreate");
 
-  fetch(signUpForm.action, {
-    method: signUpForm.method,
+  fetch('/api/account/register', {
+    method: 'POST',
     headers: {
       "Content-Type": "application/json"
     },
@@ -236,8 +236,8 @@ signInForm.addEventListener("submit", function (event) {
 
   showLoadingIcon("btnLogin", "loadLogin");
 
-  fetch(signInForm.action, {
-    method: signInForm.method,
+  fetch('/api/account/login', {
+    method: 'POST',
     headers: {
       "Content-Type": "application/json"
     },

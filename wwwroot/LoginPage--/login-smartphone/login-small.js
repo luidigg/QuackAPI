@@ -97,8 +97,8 @@ suForm.addEventListener("submit", function (event) {
 
   showLoadIcon("btnReg", "loadCreate");
 
-  fetch(suForm.action, {
-    method: suForm.method,
+  fetch('/api/account/register', {
+    method: 'POST',
     headers: {
       "Content-Type": "application/json"
     },
@@ -133,6 +133,7 @@ suForm.addEventListener("submit", function (event) {
     });
 });
 
+
 // Event listener para o formulário de login
 const siForm = document.getElementById("logForm");
 const btnLog = document.getElementById("btnLog");
@@ -162,8 +163,8 @@ siForm.addEventListener("submit", function (event) {
 
   showLoadIcon("btnLog", "loadLogin");
 
-  fetch(siForm.action, {
-    method: siForm.method,
+  fetch('/api/account/login', {
+    method: 'POST',
     headers: {
       "Content-Type": "application/json"
     },

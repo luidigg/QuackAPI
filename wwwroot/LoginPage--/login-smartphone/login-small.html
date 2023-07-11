@@ -16,20 +16,20 @@
 	<!--tag do overlay de carregamento-->
 	<div class="loading-overlay"></div>
 
-
+	<h2>TheQuackSquad</h2>
 	<div class="container-alt">
 		<input type="checkbox" id="t" aria-hidden="true">
 
 		<div class="sf">
-			<form id="regForm" action="http://localhost:5185/api/account/register" method="POST">
+			<form id="regForm">
 				<label for="t" aria-hidden="true">Criar conta</label>
 
 				<div id="loadCreate" class="load-icon-w"></div>
 				<div id="resCreate" class="res-create"></div>
 
-				<input type="text" name="N" placeholder="Nome" id="regName" />
-				<input type="email" name="E" placeholder="Email" id="regEmail" />
-				<input type="password" name="S" placeholder="Senha" id="regPassword" />
+				<input type="text" name="N" placeholder="Nome" id="regName" maxlength="30"/>
+				<input type="email" name="E" placeholder="Email" id="regEmail" maxlength="30"/>
+				<input type="password" name="S" placeholder="Senha" id="regPassword" maxlength="30"/>
 
 				<button id="btnReg" type="submit"
 					style="background-color: #81049a; border: solid 1px; border-color: #fff;">Criar conta</button>
@@ -37,14 +37,14 @@
 		</div>
 
 		<div class="lf">
-			<form id="logForm" action="http://localhost:5185/api/account/login" method="POST">
+			<form id="logForm">
 				<label for="t" aria-hidden="true">Entrar</label>
 
 				<div id="loadLogin" class="load-icon"></div>
 				<div id="resLogin" class="res-login"></div>
 
-				<input type="email" name="E" placeholder="Email" id="logEmail" />
-				<input type="password" name="S" placeholder="Senha" id="logPassword" />
+				<input type="email" name="E" placeholder="Email" id="logEmail" maxlength="30"/>
+				<input type="password" name="S" placeholder="Senha" id="logPassword" maxlength="30"/>
 
 				<button id="btnLog" type="submit" style="background-color: #81049a;">Login</button>
 

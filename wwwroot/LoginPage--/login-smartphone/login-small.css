@@ -2,11 +2,17 @@ body {
   margin: 0;
   padding: 0;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   font-family: 'Jost', sans-serif;
   background-image: url(../../--HomePage--/Imagens/background-gradient-lights2.jpg);
+}
+
+body h2{
+  color:rgb(217, 47, 255);
+  margin-top: 0;
 }
 
 .container-alt {
