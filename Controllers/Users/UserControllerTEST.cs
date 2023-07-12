@@ -20,21 +20,29 @@ namespace Quack.Controllers
             _context = context;
         }
 
-        // GET api/user/list
+
         [HttpGet("list")]
-        [Authorize]
         public IActionResult GetUsers()
         {
             var users = _context.usuarios.ToList();
             return Ok(users);
         }
 
-        // GET api/user/list
+
         [HttpGet("logs")]
         public IActionResult GetLogs()
         {
             var activity = _context.registroatividade.ToList();
             return Ok(activity);
+        }
+
+
+        [HttpGet("tours")]
+        [Authorize]
+        public IActionResult GetTour()
+        {
+            var tour = _context.torneios.ToList();
+            return Ok(tour);
         }
 
 
@@ -63,24 +71,11 @@ namespace Quack.Controllers
 
             Response.Cookies.Append(CookieTokenName.title, token, cookieOptions);
 
-            return Ok("O cookie deve ter sido recebido hein");
-        }
-
-        // GET api/user/list
-        [HttpGet("tours")]
-        [Authorize]
-        public IActionResult GetTour()
-        {
-            var tour = _context.torneios.ToList();
-            return Ok(tour);
+            return Ok("O cookie deve ter sido recebido");
         }
 
 
-
-
-
-        // PUT api/user/{id}
-        [HttpPut("{id}")]
+        [HttpPut("updateuser/{id}")]
         [Authorize]
         public IActionResult UpdateUser(int id, Usuario updatedUser)
         {
@@ -90,39 +85,20 @@ namespace Quack.Controllers
                 return NotFound();
             }
 
+            // Gera um novo hash de senha para a nova senha fornecida
+            string newSalt = HashTool.GerarSalt();
+            string novoHashSenha = HashTool.GenerateArgon2Hash(updatedUser.Senha, newSalt);
+
+            // Atualiza a senha do usuário
+            user.Senha = newSalt + novoHashSenha;
+
             // Atualize as propriedades do usuário existente com os valores do updatedUser
             user.Nome = updatedUser.Nome;
             user.Email = updatedUser.Email;
-            user.Senha = updatedUser.Senha;
             user.FotoPerfil = updatedUser.FotoPerfil;
 
             _context.SaveChanges();
             return Ok(user);
-        }
-
-        // DELETE api/user/{id}
-        [HttpDelete("{id}")]
-        [Authorize]
-        public IActionResult DeleteUser(int id)
-        {
-            var user = _context.usuarios.Find(id);
-            if (user == null)
-            {
-                return NotFound();
-            }
-
-            // Excluir os registros de atividade do usuário
-            var registrosAtividade = _context.registroatividade.Where(r => r.UsuarioId == id).ToList();
-            if (registrosAtividade.Count > 0)
-            {
-                _context.registroatividade.RemoveRange(registrosAtividade);
-                _context.SaveChanges();
-            }
-
-
-            _context.usuarios.Remove(user);
-            _context.SaveChanges();
-            return Ok("Usuário deletado com sucesso");
         }
 
     }

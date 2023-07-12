@@ -183,6 +183,13 @@ function updateInformation() {
         return;
     }
 
+    // Validar o formato do email usando expressões regulares
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newEmail)) {
+        alert('Por favor, insira um endereço de email válido.');
+        return;
+    }
+
     // Verificar o tamanho do arquivo
     if (newPhoto && newPhoto.size > 4 * 1024 * 1024) {
         alert('O tamanho da foto excede o limite máximo de 4MB. Por favor, escolha um arquivo menor.');
@@ -260,20 +267,20 @@ function confirmDeleteUser() {
             'Content-Type': 'application/json'
         }
     })
-    .then(response => {
-        if (response.ok) {
-            // Conta excluída com sucesso
-            localStorage.removeItem('welcomePopupDisplayed');
-            window.location.href='../--HomePage--/index.html'
-        } else {
-            // Lidar com erros de exclusão de conta
-            alert('Erro ao excluir conta: ' + response.statusText);
-        }
-    })
-    .catch(error => {
-        // Lidar com erros de rede
-        alert('Erro de rede ao excluir conta: ' + error.message);
-    });
+        .then(response => {
+            if (response.ok) {
+                // Conta excluída com sucesso
+                localStorage.removeItem('welcomePopupDisplayed');
+                window.location.href = '../--HomePage--/index.html'
+            } else {
+                // Lidar com erros de exclusão de conta
+                alert('Erro ao excluir conta: ' + response.statusText);
+            }
+        })
+        .catch(error => {
+            // Lidar com erros de rede
+            alert('Erro de rede ao excluir conta: ' + error.message);
+        });
 }
 
 
@@ -349,19 +356,19 @@ function doLogout() {
             'Content-Type': 'application/json'
         }
     })
-    .then(response => {
-        if (response.ok) {
-            // Logout realizado com sucesso
-            window.location.href = '../--HomePage--/index.html';
-        } else {
-            // Lidar com erros de logout
-            alert('Erro ao fazer logout: ' + response.statusText);
-        }
-    })
-    .catch(error => {
-        // Lidar com erros de rede
-        alert('Erro de rede ao fazer logout: ' + error.message);
-    });
+        .then(response => {
+            if (response.ok) {
+                // Logout realizado com sucesso
+                window.location.href = '../--HomePage--/index.html';
+            } else {
+                // Lidar com erros de logout
+                alert('Erro ao fazer logout: ' + response.statusText);
+            }
+        })
+        .catch(error => {
+            // Lidar com erros de rede
+            alert('Erro de rede ao fazer logout: ' + error.message);
+        });
 }
 
 

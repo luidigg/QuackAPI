@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Tw1mUEUOGm2lJQW+q8ymYkb0sjhxia7Jgosin7xE9VA=",
+  "Hash": "DPmFNC6CZXugQIxFxFlQ7oFo13ub9AQvHxWIL2+3+rI=",
   "Source": "QuackAPI1",
   "BasePath": "_content/QuackAPI1",
   "Mode": "Default",
@@ -1003,12 +1003,12 @@
       "OriginalItemSpec": "wwwroot\\ProjectPage\\downloadFiles\\churrasqueiraDoRyan.jpg"
     },
     {
-      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\downloadFiles\\CryptoR.Optimus.exe",
+      "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\downloadFiles\\CryptoR.Optimus.rar",
       "SourceId": "QuackAPI1",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\",
       "BasePath": "_content/QuackAPI1",
-      "RelativePath": "ProjectPage/downloadFiles/CryptoR.Optimus.exe",
+      "RelativePath": "ProjectPage/downloadFiles/CryptoR.Optimus.rar",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -1017,7 +1017,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\ProjectPage\\downloadFiles\\CryptoR.Optimus.exe"
+      "OriginalItemSpec": "wwwroot\\ProjectPage\\downloadFiles\\CryptoR.Optimus.rar"
     },
     {
       "Identity": "C:\\Users\\Luidi\\Desktop\\QuackSquad-2023-1\\QUACKAPI\\QuackAPI1\\wwwroot\\ProjectPage\\imagens\\backArrow.png",

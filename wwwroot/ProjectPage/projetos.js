@@ -1,5 +1,5 @@
 document.getElementById("cardL").addEventListener("click", function () {
-    confirmDownloadL("downloadFiles/CryptoR.Optimus.exe");
+    confirmDownloadL("downloadFiles/CryptoR.Optimus.rar");
 });
 
 document.getElementById("cardR").addEventListener("click", function () {
